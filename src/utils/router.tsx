@@ -21,9 +21,27 @@ const RouterContext = createContext<RouterContextValue>({
   navigate: () => {},
 });
 
+const BASE_PATH = (import.meta.env.BASE_URL || '/').replace(/\/+$/, '');
+
 function normalizePath(raw: string): string {
   const clean = raw.split('?')[0].replace(/\/+$/, '');
   return clean || '/';
+}
+
+function stripBase(pathname: string): string {
+  const clean = normalizePath(pathname);
+  if (!BASE_PATH) return clean;
+  if (clean === BASE_PATH) return '/';
+  if (clean.startsWith(`${BASE_PATH}/`)) {
+    return normalizePath(clean.slice(BASE_PATH.length));
+  }
+  return clean;
+}
+
+function withBase(routePath: string): string {
+  const clean = normalizePath(routePath);
+  if (!BASE_PATH) return clean;
+  return clean === '/' ? `${BASE_PATH}/` : `${BASE_PATH}${clean}`;
 }
 
 function syncClientSeo(pathname: string) {
@@ -74,14 +92,15 @@ function syncClientSeo(pathname: string) {
   setMeta('meta[name="twitter:title"]', title);
   setMeta('meta[name="twitter:description"]', description);
 
-  const canonicalUrl = `${window.location.origin}${pathname === '/' ? '' : pathname}`;
+  const externalPath = withBase(pathname);
+  const canonicalUrl = `${window.location.origin}${externalPath === '/' ? '' : externalPath}`;
   const canon = document.querySelector('link[rel="canonical"]');
   if (canon) canon.setAttribute('href', canonicalUrl);
   setMeta('meta[property="og:url"]', canonicalUrl);
 }
 
 export function RouterProvider({ children }: { children: ReactNode }) {
-  const [path, setPath] = useState<string>(() => normalizePath(window.location.pathname));
+  const [path, setPath] = useState<string>(() => stripBase(window.location.pathname));
 
   useEffect(() => {
     syncClientSeo(path);
@@ -89,17 +108,18 @@ export function RouterProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     const onPopState = () => {
-      setPath(normalizePath(window.location.pathname));
+      setPath(stripBase(window.location.pathname));
     };
     window.addEventListener('popstate', onPopState);
     return () => window.removeEventListener('popstate', onPopState);
   }, []);
 
   const navigate = useCallback((to: string) => {
-    const next = normalizePath(to);
-    if (next !== normalizePath(window.location.pathname)) {
-      window.history.pushState({}, '', next);
-      setPath(next);
+    const nextRoute = normalizePath(to);
+    const nextUrl = withBase(nextRoute);
+    if (nextRoute !== stripBase(window.location.pathname)) {
+      window.history.pushState({}, '', nextUrl);
+      setPath(nextRoute);
     }
     window.scrollTo({ top: 0, behavior: 'auto' });
   }, []);
@@ -117,6 +137,12 @@ interface LinkProps extends AnchorHTMLAttributes<HTMLAnchorElement> {
 
 export function Link({ href, onClick, children, ...rest }: LinkProps) {
   const { navigate } = useRouter();
+  const isExternal =
+    href.startsWith('http') ||
+    href.startsWith('mailto:') ||
+    href.startsWith('tel:') ||
+    href.startsWith('#');
+  const resolvedHref = isExternal ? href : withBase(href);
 
   const handleClick = (e: MouseEvent<HTMLAnchorElement>) => {
     if (onClick) onClick(e);
@@ -127,7 +153,7 @@ export function Link({ href, onClick, children, ...rest }: LinkProps) {
       e.shiftKey ||
       e.altKey ||
       e.button !== 0 ||
-      href.startsWith('http')
+      isExternal
     ) {
       return;
     }
@@ -136,7 +162,7 @@ export function Link({ href, onClick, children, ...rest }: LinkProps) {
   };
 
   return (
-    <a href={href} onClick={handleClick} {...rest}>
+    <a href={resolvedHref} onClick={handleClick} {...rest}>
       {children}
     </a>
   );
