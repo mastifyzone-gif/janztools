@@ -1,0 +1,6 @@
+{
+  "name": "ClearKit — Free Daily Online Tools & Calculators",
+  "description": "Fast, mobile-friendly daily calculators, converters, text utilities, and developer tools built for US standards. Every tool has its own dedicated, search-indexed page.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
