@@ -24,7 +24,8 @@ const RouterContext = createContext<RouterContextValue>({
 const BASE_PATH = (import.meta.env.BASE_URL || '/').replace(/\/+$/, '');
 
 function normalizePath(raw: string): string {
-  const clean = raw.split('?')[0].replace(/\/+$/, '');
+  let clean = raw.split('?')[0].split('#')[0];
+  clean = clean.replace(/\/index\.html$/i, '').replace(/\.html$/i, '').replace(/\/+$/, '');
   return clean || '/';
 }
 
@@ -93,7 +94,7 @@ function syncClientSeo(pathname: string) {
   setMeta('meta[name="twitter:description"]', description);
 
   const externalPath = withBase(pathname);
-  const canonicalUrl = `${window.location.origin}${externalPath === '/' ? '' : externalPath}`;
+  const canonicalUrl = `${window.location.origin}${externalPath}`;
   const canon = document.querySelector('link[rel="canonical"]');
   if (canon) canon.setAttribute('href', canonicalUrl);
   setMeta('meta[property="og:url"]', canonicalUrl);
