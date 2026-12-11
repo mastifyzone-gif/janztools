@@ -8,7 +8,12 @@ import {
   type MouseEvent,
   type ReactNode,
 } from 'react';
-import { getCategoryBySlug, getStaticPageByPath, getToolBySlug } from '../data/seoRoutes';
+import {
+  TOOLS_CATALOG,
+  getCategoryBySlug,
+  getStaticPageByPath,
+  getToolBySlug,
+} from '../data/seoRoutes';
 import { getGuideBySlug } from '../data/guidesData';
 
 interface RouterContextValue {
@@ -77,9 +82,8 @@ function syncClientSeo(pathname: string) {
     title = staticPage.seoTitle;
     description = staticPage.seoDescription;
   } else if (pathname === '/all-tools') {
-    title = 'All 24 Free Daily Online Tools & Calculators Directory | ClearKit';
-    description =
-      'Browse all 24 free, fast-loading US calculators, unit converters, text utilities, and developer tools indexed by ClearKit.';
+    title = `All ${TOOLS_CATALOG.length} Free Daily Online Tools & Calculators Directory | ClearKit`;
+    description = `Browse all ${TOOLS_CATALOG.length} free, fast-loading US calculators, PDF tools, image utilities, and developer tools indexed by ClearKit.`;
   }
 
   document.title = title;

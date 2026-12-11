@@ -1,4 +1,4 @@
-import { ArrowRight, Calculator, Compass, FileText, SlidersHorizontal, Terminal } from 'lucide-react';
+import { ArrowRight, Calculator, Compass, FileImage, FileText, SlidersHorizontal, Terminal } from 'lucide-react';
 import { getCategoryBySlug, type CategorySlug, type ToolMeta } from '../data/seoRoutes';
 import { Link } from '../utils/router';
 
@@ -7,6 +7,8 @@ function CategoryGlyph({ category }: { category: CategorySlug }) {
   switch (category) {
     case 'finance':
       return <Calculator className={cls} aria-hidden="true" />;
+    case 'pdf-image':
+      return <FileImage className={cls} aria-hidden="true" />;
     case 'converters':
       return <Compass className={cls} aria-hidden="true" />;
     case 'text':

@@ -1,7 +1,8 @@
 import { useState } from 'react';
 import { Menu, Search, X } from 'lucide-react';
-import { CATEGORIES } from '../data/seoRoutes';
+import { CATEGORIES, TOOLS_CATALOG } from '../data/seoRoutes';
 import { Link, useRouter } from '../utils/router';
+import { BrandLogo } from './BrandLogo';
 
 export function SiteHeader({ onOpenSearch }: { onOpenSearch: () => void }) {
   const { path } = useRouter();
@@ -9,17 +10,14 @@ export function SiteHeader({ onOpenSearch }: { onOpenSearch: () => void }) {
 
   return (
     <header className="sticky top-0 z-40 bg-white/95 backdrop-blur-xs border-b border-slate-200">
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between gap-8">
-        {/* Zone 1: Single-line Brand Wordmark */}
-        <Link
-          href="/"
-          className="font-display text-lg font-bold tracking-tight text-slate-900 whitespace-nowrap shrink-0 hover:text-blue-700 transition-colors"
-        >
-          ClearKit
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 h-15 flex items-center justify-between gap-4 lg:gap-6">
+        {/* Zone 1: Brand Emblem + Stylish Wordmark */}
+        <Link href="/" className="whitespace-nowrap shrink-0 hover:opacity-90 transition-opacity">
+          <BrandLogo size="md" />
         </Link>
 
-        {/* Zone 2: 5 concise single-line category links */}
-        <nav aria-label="Tool Categories" className="hidden md:flex items-center gap-6">
+        {/* Zone 2: Concise single-line category links */}
+        <nav aria-label="Tool Categories" className="hidden lg:flex items-center gap-5">
           {CATEGORIES.map((cat) => {
             const target = `/category/${cat.slug}`;
             const active = path === target;
@@ -53,7 +51,7 @@ export function SiteHeader({ onOpenSearch }: { onOpenSearch: () => void }) {
             onClick={() => setMobileOpen((o) => !o)}
             aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
             aria-expanded={mobileOpen}
-            className="md:hidden p-2 rounded-lg border border-slate-200 text-slate-700 hover:bg-slate-50 min-h-[40px] min-w-[40px] flex items-center justify-center"
+            className="lg:hidden p-2 rounded-lg border border-slate-200 text-slate-700 hover:bg-slate-50 min-h-[40px] min-w-[40px] flex items-center justify-center"
           >
             {mobileOpen ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}
           </button>
@@ -61,7 +59,7 @@ export function SiteHeader({ onOpenSearch }: { onOpenSearch: () => void }) {
       </div>
 
       {mobileOpen && (
-        <div className="md:hidden border-t border-slate-200 bg-white px-4 py-3 space-y-1">
+        <div className="lg:hidden border-t border-slate-200 bg-white px-4 py-3 space-y-1">
           {CATEGORIES.map((cat) => (
             <Link
               key={cat.slug}
@@ -84,7 +82,7 @@ export function SiteHeader({ onOpenSearch }: { onOpenSearch: () => void }) {
             onClick={() => setMobileOpen(false)}
             className="block px-3 py-2.5 text-sm font-semibold text-blue-700 hover:bg-blue-50 rounded-lg"
           >
-            All 24 Tools Directory
+            All {TOOLS_CATALOG.length} Tools Directory
           </Link>
         </div>
       )}

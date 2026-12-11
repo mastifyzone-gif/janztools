@@ -1,5 +1,6 @@
 import { CATEGORIES, STATIC_PAGES, TOOLS_CATALOG } from '../data/seoRoutes';
 import { Link } from '../utils/router';
+import { BrandLogo } from './BrandLogo';
 
 export function SiteFooter() {
   return (
@@ -7,11 +8,11 @@ export function SiteFooter() {
       <div className="max-w-6xl mx-auto px-4 sm:px-6 py-12">
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-8">
           <div className="lg:col-span-2 space-y-3">
-            <Link href="/" className="font-display text-lg font-bold text-slate-900">
-              ClearKit
+            <Link href="/" className="inline-flex">
+              <BrandLogo size="md" showSubtitle />
             </Link>
             <p className="text-xs leading-relaxed text-slate-500 max-w-sm">
-              Fast, browser-based calculators, unit converters, and everyday utilities calibrated for US standards. Zero sign-up required—your tool inputs never leave your device.
+              Fast, browser-based calculators, PDF tools, unit converters, and everyday utilities calibrated for US standards. Zero sign-up required—your tool inputs never leave your device.
             </p>
           </div>
 

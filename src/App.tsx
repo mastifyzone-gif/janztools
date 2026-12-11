@@ -9,6 +9,7 @@ import { ToolPage } from './pages/ToolPage';
 import { AllToolsPage } from './pages/AllToolsPage';
 import { AboutPage, ContactPage, PrivacyPolicyPage, TermsPage } from './pages/LegalPages';
 import { GuideDetailPage, GuidesIndexPage } from './pages/GuidesPage';
+import { TOOLS_CATALOG } from './data/seoRoutes';
 
 function AppShell() {
   const { path } = useRouter();
@@ -46,7 +47,7 @@ function AppShell() {
       <div className="py-20 text-center space-y-4">
         <h1 className="font-display text-3xl font-bold text-slate-900">Page Not Found</h1>
         <p className="text-sm text-slate-600">
-          We couldn&apos;t find that page. Browse all 24 daily tools from the ClearKit homepage.
+          We couldn&apos;t find that page. Browse all {TOOLS_CATALOG.length} daily tools from the ClearKit homepage.
         </p>
         <Link
           href="/"

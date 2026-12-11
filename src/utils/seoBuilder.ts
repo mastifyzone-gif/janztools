@@ -247,16 +247,15 @@ export function buildSeoHead(
 
   if (cleanPath === '/all-tools') {
     const fallbackHtml = `<main style="max-width:72rem;margin:0 auto;padding:2rem 1rem;font-family:system-ui,sans-serif">
-  <h1>All 24 Free Daily Online Tools &amp; Calculators</h1>
+  <h1>All ${TOOLS_CATALOG.length} Free Daily Online Tools &amp; Calculators</h1>
   <ul>${TOOLS_CATALOG.map(
     (t) =>
       `<li><a href="${escapeHtml(`${cleanBase}/tools/${t.slug}`)}">${escapeHtml(t.name)}</a> — ${escapeHtml(t.tagline)}</li>`
   ).join('')}</ul>
 </main>`;
     return {
-      title: 'All 24 Free Daily Online Tools & Calculators Directory | ClearKit',
-      description:
-        'Browse all 24 free, fast-loading US calculators, unit converters, text utilities, and developer tools indexed by ClearKit.',
+      title: `All ${TOOLS_CATALOG.length} Free Daily Online Tools & Calculators Directory | ClearKit`,
+      description: `Browse all ${TOOLS_CATALOG.length} free, fast-loading US calculators, PDF tools, image utilities, and developer tools indexed by ClearKit.`,
       extraHead: `<link rel="canonical" href="${escapeHtml(canonicalUrl)}" />\n    <meta property="og:url" content="${escapeHtml(canonicalUrl)}" />`,
       fallbackHtml,
     };
@@ -304,7 +303,12 @@ export function injectSeoIntoHtml(
   const safeTitle = escapeHtml(title);
   const safeDesc = escapeHtml(description);
 
+  const cleanBase = baseUrl.replace(/\/+$/, '');
   let out = html
+    .replace(
+      /(href|content)="[^"]*\/assets\/aistudio\/Blue_C_Wrench_Tech_Emblem_9889a1c1\.png"/g,
+      `$1="${cleanBase}/assets/aistudio/Blue_C_Wrench_Tech_Emblem_9889a1c1.png"`
+    )
     .replace(/<title>[\s\S]*?<\/title>/, `<title>${safeTitle}</title>`)
     .replace(
       /<meta\s+name="description"\s+content="[^"]*"\s*\/?>/,

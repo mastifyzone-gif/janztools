@@ -4,17 +4,18 @@ import { CATEGORIES, TOOLS_CATALOG, getToolBySlug, type CategorySlug } from '../
 import { US_GUIDES } from '../data/guidesData';
 import { ToolCard } from '../components/ToolCard';
 import { Link } from '../utils/router';
+import { searchTools } from '../utils/smartSearch';
 
 const POPULAR_SLUGS = [
   'mortgage-calculator',
+  '401k-retirement-calculator',
+  'merge-pdf',
+  'invoice-generator',
   'salary-to-hourly-calculator',
-  'auto-loan-calculator',
-  'sales-tax-calculator',
+  'calorie-tdee-calculator',
   'gpa-calculator',
   'word-counter',
-  'unit-converter',
-  'qr-code-generator',
-  'password-generator',
+  'wifi-qr-generator',
 ];
 
 function HeroQuickPreview() {
@@ -200,18 +201,11 @@ export function HomePage() {
   }, []);
 
   const filteredTools = useMemo(() => {
-    const q = query.trim().toLowerCase();
-    return TOOLS_CATALOG.filter((tool) => {
-      const catOk = selectedCategory === 'all' || tool.category === selectedCategory;
-      if (!catOk) return false;
-      if (!q) return true;
-      return (
-        tool.name.toLowerCase().includes(q) ||
-        tool.shortName.toLowerCase().includes(q) ||
-        tool.tagline.toLowerCase().includes(q) ||
-        tool.keywords.some((k) => k.toLowerCase().includes(q))
-      );
-    });
+    const scoped =
+      selectedCategory === 'all'
+        ? TOOLS_CATALOG
+        : TOOLS_CATALOG.filter((tool) => tool.category === selectedCategory);
+    return searchTools(scoped, query);
   }, [query, selectedCategory]);
 
   const popularTools = useMemo(
@@ -237,7 +231,7 @@ export function HomePage() {
               Daily calculators and web utilities built for speed.
             </h1>
             <p className="mt-4 text-base sm:text-lg text-slate-600 leading-relaxed max-w-2xl">
-              Every tool lives on its own search-indexed page calibrated for US dollars, Imperial units, and American time zones—with zero sign-up or server uploads.
+              Every tool lives on its own search-indexed page calibrated for US dollars, PDFs, images, health, and developer workflows—with zero sign-up or server uploads.
             </p>
 
             <div className="mt-6 relative max-w-xl">
@@ -250,7 +244,7 @@ export function HomePage() {
                 aria-label="Filter daily tools"
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
-                placeholder="Search 24 tools (mortgage, auto loan, GPA, sales tax, QR, JSON)..."
+                placeholder={`Search ${TOOLS_CATALOG.length} tools (401k, merge pdf, calorie, youtube, wifi qr)...`}
                 className="w-full pl-11 pr-4 py-3.5 text-sm rounded-xl border border-slate-300 bg-white text-slate-900 placeholder:text-slate-400 shadow-[0_1px_2px_rgba(15,23,42,0.04)] focus:outline-none focus:ring-2 focus:ring-blue-600 focus:border-blue-600"
               />
             </div>
@@ -461,7 +455,7 @@ export function HomePage() {
         <h2 id="hubs-heading" className="font-display text-lg font-semibold text-slate-900 mb-4">
           Dedicated Category Hubs
         </h2>
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
           {CATEGORIES.map((cat) => (
             <Link
               key={cat.slug}

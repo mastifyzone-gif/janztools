@@ -1,7 +1,10 @@
+import { EXTRA_TOOLS_CATALOG } from './extraToolsCatalog.ts';
+
 export type CategorySlug =
   | 'finance'
-  | 'text'
+  | 'pdf-image'
   | 'converters'
+  | 'text'
   | 'health-utility'
   | 'developer';
 
@@ -83,51 +86,61 @@ export const CATEGORIES: CategoryMeta[] = [
     seoDescription:
       'Calculate US mortgage payments, auto loans, state sales tax, salary to hourly wages, tips, and compound interest with instant USD precision.',
     intro:
-      'Built around US financial standards including 30-year fixed mortgages, state sales taxes, auto loans, bi-weekly pay schedules, and American tipping norms.',
+      'Built around US financial standards including 30-year fixed mortgages, 401(k) retirement, student loans, state sales taxes, auto loans, and 1099 freelance taxes.',
+  },
+  {
+    slug: 'pdf-image',
+    name: 'PDF, Invoice & Image Tools',
+    shortLabel: 'PDF & Image',
+    seoTitle: 'Free Private PDF, Invoice & Image Tools – Merge, Split, Convert | ClearKit',
+    seoDescription:
+      'Merge and split PDFs, convert JPG/PNG/WebP images, generate client PDF invoices, and check WCAG contrast 100% privately in your browser.',
+    intro:
+      'Zero-upload browser tools for merging, splitting, and rotating PDFs, creating PDF invoices, converting images, and picking accessible colors.',
   },
   {
     slug: 'converters',
-    name: 'Unit, Time & Date Converters',
+    name: 'Unit, Time & Everyday Utilities',
     shortLabel: 'Converters',
-    seoTitle: 'US Unit, Time Zone, Date & Age Converters – Imperial to Metric | ClearKit',
+    seoTitle: 'US Unit, Time Zone, Timer & Everyday Converters | ClearKit',
     seoDescription:
-      'Convert US Imperial and Metric units, compare US time zones (ET, CT, MT, PT), count business days, and calculate exact age in seconds.',
+      'Convert US Imperial and Metric units, compare US time zones, run Pomodoro timers, compare grocery prices, and generate Wi-Fi QR codes.',
     intro:
-      'Instant conversions tailored for US Customary units (feet, pounds, gallons, Fahrenheit), US business calendars, and live US time zones.',
+      'Instant conversions and everyday utilities tailored for US Customary units, live US time zones, timers, and household cost math.',
   },
   {
     slug: 'text',
-    name: 'Writing & Text Utilities',
-    shortLabel: 'Text',
-    seoTitle: 'Free Text Tools – Word Counter, Case Converter, Diff & Lorem Ipsum | ClearKit',
+    name: 'Writing, Creator & SEO Utilities',
+    shortLabel: 'Writing & SEO',
+    seoTitle: 'Free Writing, Creator & SEO Tools – Word Counter, SERP, YouTube, CSV | ClearKit',
     seoDescription:
-      'Count words and characters, convert text to AP Title Case, compare text differences, and generate clean placeholder copy in your browser.',
+      'Count words, check readability and SERP snippets, grab YouTube thumbnails, build UTM links, clean lists, and convert CSV to JSON.',
     intro:
-      'Fast browser-based writing tools for students, marketers, editors, and SEO writers across the United States.',
+      'Fast browser-based writing, creator, and data cleanup tools for students, marketers, YouTubers, and SEO editors.',
   },
   {
     slug: 'health-utility',
-    name: 'Everyday, Health & School Utilities',
-    shortLabel: 'Everyday',
-    seoTitle: 'Free Everyday Tools – BMI, 4.0 GPA, QR Generator & Image Compressor | ClearKit',
+    name: 'Health, Fitness & School Calculators',
+    shortLabel: 'Health & Study',
+    seoTitle: 'Free Health & Study Tools – Calorie TDEE, BMI, 4.0 GPA, Citations | ClearKit',
     seoDescription:
-      'Check CDC BMI ranges in lbs/ft, calculate your US 4.0 GPA, generate scannable QR codes, and compress images privately in your browser.',
+      'Calculate TDEE calories, macros, US Navy body fat, CDC BMI, 4.0 GPA, final exam scores, APA/MLA citations, and typing WPM speed.',
     intro:
-      'Practical daily tools that run 100% client-side in your browser so your photos, grades, links, and health measurements stay private.',
+      'Practical health, fitness, and college study tools calibrated for US units, 4.0 GPA scales, and standard citation formats.',
   },
   {
     slug: 'developer',
-    name: 'Developer & Security Tools',
+    name: 'Developer, Network & Security Tools',
     shortLabel: 'Developer',
-    seoTitle: 'Free Developer & Security Tools – Password, JSON, Base64, URL, UUID | ClearKit',
+    seoTitle: 'Free Developer Tools – Password, JSON, Regex, JWT, CIDR | ClearKit',
     seoDescription:
-      'Generate strong passwords, format and validate JSON, encode Base64 or URL strings, and create UUID v4 or SHA-256 hashes securely.',
+      'Generate strong passwords, format JSON, test regex patterns, decode JWTs offline, convert Unix timestamps, and compute IPv4 CIDR subnets.',
     intro:
-      'Zero-latency browser utilities powered by standard Web Crypto APIs so sensitive strings and tokens never leave your device.',
+      'Zero-latency browser utilities powered by standard Web APIs so sensitive strings, JWTs, and keys never leave your device.',
   },
 ];
 
-export const TOOLS_CATALOG: ToolMeta[] = [
+const BASE_TOOLS: ToolMeta[] = [
   {
     slug: 'mortgage-calculator',
     name: 'US Mortgage Calculator',
@@ -711,7 +724,7 @@ export const TOOLS_CATALOG: ToolMeta[] = [
     slug: 'image-compressor',
     name: 'Image Compressor & Resizer',
     shortName: 'Image Compressor',
-    category: 'health-utility',
+    category: 'pdf-image',
     tagline: 'Shrink JPG, PNG, and WebP file sizes privately in your browser.',
     seoTitle: 'Image Compressor & Resizer – Compress JPG, PNG & WebP | ClearKit',
     seoDescription:
@@ -881,6 +894,8 @@ export const TOOLS_CATALOG: ToolMeta[] = [
     relatedSlugs: ['password-generator', 'json-formatter', 'base64-encoder-decoder'],
   },
 ];
+
+export const TOOLS_CATALOG: ToolMeta[] = [...BASE_TOOLS, ...EXTRA_TOOLS_CATALOG];
 
 export function getToolBySlug(slug: string): ToolMeta | undefined {
   return TOOLS_CATALOG.find((t) => t.slug === slug);
