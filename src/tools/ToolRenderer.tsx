@@ -87,6 +87,25 @@ const CodeFormatterMinifier = lazy(() => import('./DeveloperExtraTools').then((m
 const CronExpressionExplainer = lazy(() => import('./DeveloperExtraTools').then((m) => ({ default: m.CronExpressionExplainer })));
 const SubnetCidrCalculator = lazy(() => import('./DeveloperExtraTools').then((m) => ({ default: m.SubnetCidrCalculator })));
 
+const PdfPageNumbersWatermarkTool = lazy(() => import('./PdfSignatureMediaTools').then((m) => ({ default: m.PdfPageNumbersWatermarkTool })));
+const DigitalSignaturePadTool = lazy(() => import('./PdfSignatureMediaTools').then((m) => ({ default: m.DigitalSignaturePadTool })));
+const PhotoExifMetadataTool = lazy(() => import('./PdfSignatureMediaTools').then((m) => ({ default: m.PhotoExifMetadataTool })));
+const WebcamMicSpeakerTester = lazy(() => import('./PdfSignatureMediaTools').then((m) => ({ default: m.WebcamMicSpeakerTester })));
+
+const UsTimesheetOvertimeCalculator = lazy(() => import('./BusinessHomeTools').then((m) => ({ default: m.UsTimesheetOvertimeCalculator })));
+const EcommerceProfitCalculator = lazy(() => import('./BusinessHomeTools').then((m) => ({ default: m.EcommerceProfitCalculator })));
+const SalaryRaiseBonusCalculator = lazy(() => import('./BusinessHomeTools').then((m) => ({ default: m.SalaryRaiseBonusCalculator })));
+const HomePaintFlooringCalculator = lazy(() => import('./BusinessHomeTools').then((m) => ({ default: m.HomePaintFlooringCalculator })));
+const CookingRecipeScalerTool = lazy(() => import('./BusinessHomeTools').then((m) => ({ default: m.CookingRecipeScalerTool })));
+const ShoeClothingSizeConverter = lazy(() => import('./BusinessHomeTools').then((m) => ({ default: m.ShoeClothingSizeConverter })));
+const WorldMeetingPlannerTool = lazy(() => import('./BusinessHomeTools').then((m) => ({ default: m.WorldMeetingPlannerTool })));
+
+const VoiceToTextNotepadTool = lazy(() => import('./ProductivityCreatorExtraTools').then((m) => ({ default: m.VoiceToTextNotepadTool })));
+const ResumeAtsKeywordChecker = lazy(() => import('./ProductivityCreatorExtraTools').then((m) => ({ default: m.ResumeAtsKeywordChecker })));
+const PromptTemplateBuilderTool = lazy(() => import('./ProductivityCreatorExtraTools').then((m) => ({ default: m.PromptTemplateBuilderTool })));
+const FractionRomanConverterTool = lazy(() => import('./ProductivityCreatorExtraTools').then((m) => ({ default: m.FractionRomanConverterTool })));
+const UsMockDataGeneratorTool = lazy(() => import('./ProductivityCreatorExtraTools').then((m) => ({ default: m.UsMockDataGeneratorTool })));
+
 function ToolSkeleton() {
   return (
     <div className="space-y-4 animate-pulse" aria-busy="true" aria-label="Loading tool">
@@ -180,6 +199,22 @@ export function ToolRenderer({ slug }: { slug: string }) {
       case 'code-formatter-minifier': return <CodeFormatterMinifier />;
       case 'cron-expression-explainer': return <CronExpressionExplainer />;
       case 'subnet-cidr-calculator': return <SubnetCidrCalculator />;
+      case 'pdf-page-numbers-watermark': return <PdfPageNumbersWatermarkTool />;
+      case 'digital-signature-pad': return <DigitalSignaturePadTool />;
+      case 'photo-exif-metadata-remover': return <PhotoExifMetadataTool />;
+      case 'webcam-mic-speaker-tester': return <WebcamMicSpeakerTester />;
+      case 'us-timesheet-overtime-calculator': return <UsTimesheetOvertimeCalculator />;
+      case 'ecommerce-profit-calculator': return <EcommerceProfitCalculator />;
+      case 'salary-raise-bonus-calculator': return <SalaryRaiseBonusCalculator />;
+      case 'home-paint-flooring-calculator': return <HomePaintFlooringCalculator />;
+      case 'cooking-recipe-scaler': return <CookingRecipeScalerTool />;
+      case 'shoe-clothing-size-converter': return <ShoeClothingSizeConverter />;
+      case 'world-meeting-planner': return <WorldMeetingPlannerTool />;
+      case 'voice-to-text-notepad': return <VoiceToTextNotepadTool />;
+      case 'resume-ats-keyword-checker': return <ResumeAtsKeywordChecker />;
+      case 'prompt-template-builder': return <PromptTemplateBuilderTool />;
+      case 'fraction-roman-number-converter': return <FractionRomanConverterTool />;
+      case 'us-mock-data-generator': return <UsMockDataGeneratorTool />;
       default: return null;
     }
   };

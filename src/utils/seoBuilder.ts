@@ -333,7 +333,24 @@ export function injectSeoIntoHtml(
     .replace('<!--__SEO_HEAD__-->', extraHead);
 
   if (includeRootFallback) {
-    out = out.replace('<div id="root"></div>', `<div id="root">${fallbackHtml}</div>`);
+    const emblemSrc = `${cleanBase}/assets/aistudio/Blue_C_Wrench_Tech_Emblem_9889a1c1.png`;
+    const bootShell = `<div style="min-height:100vh;background:#f8fafc;font-family:'Plus Jakarta Sans',system-ui,-apple-system,sans-serif">
+      <div style="height:64px;background:rgba(255,255,255,0.92);border-bottom:1px solid #e2e8f0;display:flex;align-items:center">
+        <div style="max-width:72rem;width:100%;margin:0 auto;padding:0 1.5rem;display:flex;align-items:center;gap:10px">
+          <img src="${escapeHtml(emblemSrc)}" alt="ClearKit" width="32" height="32" style="width:32px;height:32px;object-fit:contain" />
+          <span style="font-size:1.125rem;font-weight:700;letter-spacing:-0.02em;color:#0B3AA8">ClearKit</span>
+        </div>
+      </div>
+      <div style="max-width:72rem;margin:0 auto;padding:2.5rem 1.5rem">
+        <div style="height:18px;width:220px;background:#e2e8f0;border-radius:6px;margin-bottom:14px"></div>
+        <div style="height:36px;width:min(520px,90%);background:#e2e8f0;border-radius:8px;margin-bottom:12px"></div>
+        <div style="height:16px;width:min(420px,75%);background:#eef2f6;border-radius:6px"></div>
+      </div>
+    </div>`;
+    out = out.replace(
+      '<div id="root"></div>',
+      `<div id="root">${bootShell}</div>\n    <noscript>${fallbackHtml}</noscript>`
+    );
   }
 
   return out;

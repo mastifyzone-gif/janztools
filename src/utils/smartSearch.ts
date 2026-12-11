@@ -77,6 +77,22 @@ const SYNONYMS: Record<string, string[]> = {
   'code-formatter-minifier': ['html formatter', 'css minifier', 'sql beautify', 'prettify'],
   'cron-expression-explainer': ['crontab', 'scheduler', 'cron job'],
   'subnet-cidr-calculator': ['ip address', 'cidr', 'netmask', 'ipv4', 'network range'],
+  'pdf-page-numbers-watermark': ['page number pdf', 'pdf watermark', 'confidential stamp', 'draft pdf'],
+  'digital-signature-pad': ['sign', 'signature', 'esign', 'transparent signature', 'hastakshar'],
+  'photo-exif-metadata-remover': ['exif', 'gps photo', 'location remove', 'camera metadata', 'privacy photo'],
+  'webcam-mic-speaker-tester': ['camera check', 'mic check', 'microphone test', 'speaker test', 'zoom test'],
+  'us-timesheet-overtime-calculator': ['timecard', 'timesheet', 'overtime', 'work hours', 'shift pay'],
+  'ecommerce-profit-calculator': ['etsy', 'amazon fba', 'ebay fees', 'shopify profit', 'seller margin'],
+  'salary-raise-bonus-calculator': ['increment', 'hike', 'pay raise', 'bonus', 'salary hike'],
+  'home-paint-flooring-calculator': ['wall paint', 'gallons', 'tile', 'hardwood', 'flooring', 'sqft'],
+  'cooking-recipe-scaler': ['cups to grams', 'baking', 'recipe', 'tablespoon', 'kitchen converter'],
+  'shoe-clothing-size-converter': ['shoe size', 'uk to us', 'eu shoe', 'shirt size', 'kapde size'],
+  'world-meeting-planner': ['meeting time', 'us india time', 'est ist', 'team overlap'],
+  'voice-to-text-notepad': ['speech to text', 'dictation', 'bolkar likhna', 'voice typing', 'mic typing'],
+  'resume-ats-keyword-checker': ['resume', 'cv', 'ats score', 'job match', 'keywords'],
+  'prompt-template-builder': ['chatgpt prompt', 'ai prompt', 'prompt generator', 'template'],
+  'fraction-roman-number-converter': ['fraction', 'decimal to fraction', 'tape measure', 'roman number'],
+  'us-mock-data-generator': ['fake data', 'sample json', 'test user', 'dummy csv', 'sql seed'],
 };
 
 function editDistance(a: string, b: string): number {

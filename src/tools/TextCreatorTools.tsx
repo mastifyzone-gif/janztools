@@ -1,5 +1,5 @@
-import { useMemo, useState } from 'react';
-import { Volume2, Square } from 'lucide-react';
+import { useEffect, useMemo, useState } from 'react';
+import { Pause, Play, Square, Volume2 } from 'lucide-react';
 import { CopyButton, StatTile } from '../components/ToolControls';
 
 function extractYoutubeId(input: string): string {
@@ -402,36 +402,148 @@ export function MarkdownHtmlEditor() {
 }
 
 export function TextToSpeechTool() {
-  const [text, setText] = useState('Welcome to ClearKit. Paste any paragraph here and click Listen to hear it spoken aloud.');
+  const [text, setText] = useState(
+    'Welcome to ClearKit. Paste any English or Hindi paragraph here, pick a voice, and click Listen to hear it spoken aloud.'
+  );
   const [rate, setRate] = useState(1);
+  const [pitch, setPitch] = useState(1);
+  const [voices, setVoices] = useState<SpeechSynthesisVoice[]>([]);
+  const [selectedVoice, setSelectedVoice] = useState('');
+  const [speaking, setSpeaking] = useState(false);
+  const [paused, setPaused] = useState(false);
+
+  useEffect(() => {
+    if (typeof window === 'undefined' || !('speechSynthesis' in window)) return;
+    const loadVoices = () => {
+      const list = window.speechSynthesis.getVoices();
+      const sorted = [...list].sort((a, b) => {
+        const aScore = a.lang.startsWith('en-US') ? 0 : a.lang.startsWith('en') ? 1 : a.lang.startsWith('hi') ? 2 : 3;
+        const bScore = b.lang.startsWith('en-US') ? 0 : b.lang.startsWith('en') ? 1 : b.lang.startsWith('hi') ? 2 : 3;
+        return aScore - bScore || a.name.localeCompare(b.name);
+      });
+      setVoices(sorted);
+      if (sorted.length > 0 && !selectedVoice) {
+        const def = sorted.find((v) => v.lang.startsWith('en-US')) || sorted[0];
+        setSelectedVoice(def.name);
+      }
+    };
+    loadVoices();
+    window.speechSynthesis.addEventListener('voiceschanged', loadVoices);
+    return () => {
+      window.speechSynthesis.removeEventListener('voiceschanged', loadVoices);
+      window.speechSynthesis.cancel();
+    };
+  }, [selectedVoice]);
 
   const speak = () => {
-    if (typeof window === 'undefined' || !('speechSynthesis' in window)) return;
+    if (typeof window === 'undefined' || !('speechSynthesis' in window) || !text.trim()) return;
     window.speechSynthesis.cancel();
     const utter = new SpeechSynthesisUtterance(text);
-    utter.lang = 'en-US';
+    const chosen = voices.find((v) => v.name === selectedVoice);
+    if (chosen) {
+      utter.voice = chosen;
+      utter.lang = chosen.lang;
+    } else {
+      utter.lang = 'en-US';
+    }
     utter.rate = rate;
+    utter.pitch = pitch;
+    utter.onend = () => {
+      setSpeaking(false);
+      setPaused(false);
+    };
+    utter.onerror = () => {
+      setSpeaking(false);
+      setPaused(false);
+    };
+    setSpeaking(true);
+    setPaused(false);
     window.speechSynthesis.speak(utter);
+  };
+
+  const togglePause = () => {
+    if (typeof window === 'undefined' || !('speechSynthesis' in window)) return;
+    if (window.speechSynthesis.paused) {
+      window.speechSynthesis.resume();
+      setPaused(false);
+    } else if (window.speechSynthesis.speaking) {
+      window.speechSynthesis.pause();
+      setPaused(true);
+    }
   };
 
   const stop = () => {
     if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
       window.speechSynthesis.cancel();
     }
+    setSpeaking(false);
+    setPaused(false);
   };
 
   return (
     <div className="space-y-4">
-      <textarea rows={5} value={text} onChange={(e) => setText(e.target.value)} className="w-full p-3.5 text-sm rounded-xl border border-slate-300" />
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <div className="flex items-center gap-3 text-xs text-slate-600">
-          <span>Speed: <strong className="font-mono">{rate}×</strong></span>
-          <input type="range" min={0.5} max={1.75} step={0.25} value={rate} onChange={(e) => setRate(Number(e.target.value))} className="accent-blue-700" />
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <div className="flex items-center gap-2">
+          <button
+            type="button"
+            onClick={() => setText('Welcome to ClearKit. Fast, free calculators and daily tools built for everyday speed.')}
+            className="px-3 py-1.5 text-xs font-medium rounded-lg border border-slate-200 bg-white hover:bg-slate-50"
+          >
+            English Sample
+          </button>
+          <button
+            type="button"
+            onClick={() => setText('ClearKit में आपका स्वागत है। यहाँ सभी टूल्स तेज़, मुफ्त और पूरी तरह सुरक्षित हैं।')}
+            className="px-3 py-1.5 text-xs font-medium rounded-lg border border-slate-200 bg-white hover:bg-slate-50"
+          >
+            Hindi Sample
+          </button>
         </div>
+
+        <div className="min-w-[220px]">
+          <select
+            aria-label="Select Voice"
+            value={selectedVoice}
+            onChange={(e) => setSelectedVoice(e.target.value)}
+            className="w-full px-3 py-2 text-xs rounded-lg border border-slate-300 bg-white"
+          >
+            {voices.length === 0 ? (
+              <option value="">Default Browser Voice (en-US)</option>
+            ) : (
+              voices.map((v) => (
+                <option key={`${v.name}-${v.lang}`} value={v.name}>
+                  {v.name} ({v.lang})
+                </option>
+              ))
+            )}
+          </select>
+        </div>
+      </div>
+
+      <textarea rows={5} value={text} onChange={(e) => setText(e.target.value)} className="w-full p-3.5 text-sm rounded-xl border border-slate-300" />
+
+      <div className="flex flex-wrap items-center justify-between gap-4">
+        <div className="flex flex-wrap items-center gap-5 text-xs text-slate-600">
+          <div className="flex items-center gap-2">
+            <span>Speed: <strong className="font-mono">{rate}×</strong></span>
+            <input type="range" min={0.5} max={1.75} step={0.25} value={rate} onChange={(e) => setRate(Number(e.target.value))} className="w-24 accent-blue-700" />
+          </div>
+          <div className="flex items-center gap-2">
+            <span>Pitch: <strong className="font-mono">{pitch}</strong></span>
+            <input type="range" min={0.6} max={1.5} step={0.1} value={pitch} onChange={(e) => setPitch(Number(e.target.value))} className="w-24 accent-blue-700" />
+          </div>
+        </div>
+
         <div className="flex items-center gap-2">
           <button type="button" onClick={speak} className="inline-flex items-center gap-2 px-4 py-2 text-sm font-semibold rounded-lg bg-blue-700 text-white hover:bg-blue-800">
             <Volume2 className="w-4 h-4" /> Listen
           </button>
+          {speaking && (
+            <button type="button" onClick={togglePause} className="inline-flex items-center gap-1.5 px-3.5 py-2 text-sm font-semibold rounded-lg border border-slate-200 bg-white hover:bg-slate-50">
+              {paused ? <Play className="w-3.5 h-3.5" /> : <Pause className="w-3.5 h-3.5" />}
+              <span>{paused ? 'Resume' : 'Pause'}</span>
+            </button>
+          )}
           <button type="button" onClick={stop} className="inline-flex items-center gap-2 px-4 py-2 text-sm font-semibold rounded-lg border border-slate-200 hover:bg-slate-50">
             <Square className="w-3.5 h-3.5" /> Stop
           </button>
