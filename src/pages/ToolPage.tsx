@@ -1,10 +1,21 @@
 import { useEffect, useState } from 'react';
-import { Check, ChevronDown, ChevronRight, Share2 } from 'lucide-react';
+import { AlertCircle, ArrowRight, BookOpen, Check, ChevronDown, ChevronRight, Share2 } from 'lucide-react';
 import { getCategoryBySlug, getToolBySlug, type ToolMeta } from '../data/seoRoutes';
-import { US_GUIDES } from '../data/guidesData';
+import { US_GUIDES_META } from '../data/guidesIndex';
+import { TOP_TOOLS_CONTENT } from '../data/topToolsContent';
 import { ToolRenderer } from '../tools/ToolRenderer';
 import { ToolCard } from '../components/ToolCard';
 import { Link } from '../utils/router';
+
+const HEALTH_TOOL_SLUGS = new Set([
+  'bmi-calculator',
+  'calorie-tdee-calculator',
+  'macro-calculator',
+  'body-fat-calculator',
+  'pregnancy-due-date-calculator',
+  'water-intake-calculator',
+  'sleep-cycle-calculator',
+]);
 
 export function ToolPage({ slug }: { slug: string }) {
   const tool = getToolBySlug(slug);
@@ -50,9 +61,15 @@ export function ToolPage({ slug }: { slug: string }) {
   }
 
   const category = getCategoryBySlug(tool.category);
+  const editorial = TOP_TOOLS_CONTENT[tool.slug];
+  const faqs = editorial?.faqs ?? tool.faqs;
   const relatedTools = tool.relatedSlugs
     .map((s) => getToolBySlug(s))
     .filter((t): t is ToolMeta => Boolean(t));
+
+  const matchingGuides = US_GUIDES_META.filter((g) => g.relatedToolSlug === tool.slug);
+  const isFinance = editorial?.disclaimerType === 'finance' || tool.category === 'finance';
+  const isHealth = editorial?.disclaimerType === 'health' || HEALTH_TOOL_SLUGS.has(tool.slug);
 
   return (
     <article className="pt-6 sm:pt-8 space-y-12">
@@ -86,6 +103,12 @@ export function ToolPage({ slug }: { slug: string }) {
               <span>{tool.searchIntentNote}</span>
               <span aria-hidden="true"> · </span>
               <span>Runs locally in browser</span>
+              {editorial?.lastUpdated && (
+                <>
+                  <span aria-hidden="true"> · </span>
+                  <span>Last updated: {editorial.lastUpdated}</span>
+                </>
+              )}
             </div>
           </div>
 
@@ -112,35 +135,145 @@ export function ToolPage({ slug }: { slug: string }) {
         <ToolRenderer slug={tool.slug} />
       </section>
 
-      {/* Editorial Guide & Formula Reference (SEO Content) */}
-      <section className="grid grid-cols-1 md:grid-cols-2 gap-8 pt-4 border-t border-slate-200">
-        <div className="space-y-3">
-          <h2 className="font-display text-lg font-semibold text-slate-900">
-            How to Use This {tool.shortName}
-          </h2>
-          <ol className="space-y-2.5 text-sm text-slate-600 list-decimal pl-5 leading-relaxed">
-            {tool.howToSteps.map((step, i) => (
-              <li key={i}>{step}</li>
-            ))}
-          </ol>
-        </div>
+      {/* Visible Estimate Disclaimer for Finance & Health Calculators */}
+      {(isFinance || isHealth) && (
+        <aside
+          aria-label="Calculator estimate disclaimer"
+          className="p-4 sm:p-5 rounded-xl border border-amber-200 bg-amber-50/70 flex items-start gap-3 text-xs sm:text-sm text-slate-700 leading-relaxed"
+        >
+          <AlertCircle className="w-4 h-4 text-amber-700 shrink-0 mt-0.5" aria-hidden="true" />
+          <div>
+            <strong className="text-slate-900">
+              {isHealth ? 'Health & Screening Disclaimer:' : 'Financial Estimate Disclaimer:'}
+            </strong>{' '}
+            {isHealth
+              ? 'Results provided by ClearKit are screening and educational estimates only and do not constitute medical diagnosis, clinical nutrition, or healthcare advice. Consult a licensed physician before making medical or dietary changes.'
+              : 'Results provided by ClearKit are mathematical planning estimates only and do not constitute personalized financial, tax, legal, lending, or investment advice. Actual lender APRs, escrow taxes, IRS rules, and employer terms vary.'}{' '}
+            <Link href="/disclaimer" className="font-semibold text-blue-700 hover:underline">
+              Read full Disclaimer
+            </Link>
+            .
+          </div>
+        </aside>
+      )}
 
-        <div className="space-y-3">
-          <h2 className="font-display text-lg font-semibold text-slate-900">
-            Calculation Method &amp; US Standards
-          </h2>
-          <p className="text-sm text-slate-600 leading-relaxed">{tool.formulaNote}</p>
-        </div>
-      </section>
+      {/* Deep Editorial Guide for Top 15 US Tools, or Standard Formula Reference */}
+      {editorial ? (
+        <section className="space-y-8 pt-6 border-t border-slate-200">
+          {/* How It Works + Formula */}
+          <div className="p-5 sm:p-6 rounded-2xl border border-slate-200 bg-white space-y-4">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <h2 className="font-display text-xl font-bold text-slate-900">
+                {editorial.howItWorksTitle}
+              </h2>
+              <span className="text-xs text-slate-500">Last updated: {editorial.lastUpdated}</span>
+            </div>
+            <p className="text-sm sm:text-[15px] text-slate-700 leading-relaxed">
+              {editorial.howItWorksSummary}
+            </p>
+            <div className="p-4 rounded-xl bg-slate-900 text-slate-100 space-y-2">
+              <div className="text-xs font-semibold text-sky-300 tracking-wide uppercase">
+                Formula Used
+              </div>
+              <div className="font-mono text-xs sm:text-sm overflow-x-auto whitespace-nowrap">
+                {editorial.formulaEquation}
+              </div>
+            </div>
+            <ul className="space-y-1.5 text-sm text-slate-600 list-disc pl-5 leading-relaxed">
+              {editorial.formulaVariables.map((item) => (
+                <li key={item}>{item}</li>
+              ))}
+            </ul>
+          </div>
+
+          {/* Worked Example + How to Use + Who Is This For */}
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            <div className="p-5 sm:p-6 rounded-2xl border border-slate-200 bg-white space-y-4">
+              <h2 className="font-display text-lg font-semibold text-slate-900">
+                {editorial.workedExampleTitle}
+              </h2>
+              <ol className="space-y-2 text-sm text-slate-700 list-decimal pl-5 leading-relaxed">
+                {editorial.workedExampleSteps.map((step, i) => (
+                  <li key={i}>{step}</li>
+                ))}
+              </ol>
+              <div className="p-3.5 rounded-xl border border-blue-200 bg-blue-50/70 text-sm font-semibold text-slate-900">
+                {editorial.workedExampleResult}
+              </div>
+            </div>
+
+            <div className="p-5 sm:p-6 rounded-2xl border border-slate-200 bg-white space-y-5">
+              <div className="space-y-2.5">
+                <h2 className="font-display text-lg font-semibold text-slate-900">
+                  Who Is This {tool.shortName} For?
+                </h2>
+                <ul className="space-y-2 text-sm text-slate-600 list-disc pl-5 leading-relaxed">
+                  {editorial.whoIsThisFor.map((audience, i) => (
+                    <li key={i}>{audience}</li>
+                  ))}
+                </ul>
+              </div>
+
+              <div className="pt-4 border-t border-slate-100 space-y-2.5">
+                <h3 className="font-display text-base font-semibold text-slate-900">
+                  Quick Steps
+                </h3>
+                <ol className="space-y-1.5 text-sm text-slate-600 list-decimal pl-5 leading-relaxed">
+                  {tool.howToSteps.map((step, i) => (
+                    <li key={i}>{step}</li>
+                  ))}
+                </ol>
+              </div>
+            </div>
+          </div>
+
+          {/* Authoritative US Sources & Standards */}
+          {editorial.sources.length > 0 && (
+            <div className="p-5 rounded-xl border border-slate-200 bg-slate-50 space-y-3">
+              <div className="flex items-center gap-2 text-sm font-semibold text-slate-900">
+                <BookOpen className="w-4 h-4 text-blue-700" aria-hidden="true" />
+                <span>Reference Standards &amp; Official US Sources</span>
+              </div>
+              <ul className="space-y-2 text-xs sm:text-sm text-slate-600">
+                {editorial.sources.map((src) => (
+                  <li key={src.name}>
+                    <strong className="text-slate-800">{src.name}:</strong> {src.note}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+        </section>
+      ) : (
+        <section className="grid grid-cols-1 md:grid-cols-2 gap-8 pt-4 border-t border-slate-200">
+          <div className="space-y-3">
+            <h2 className="font-display text-lg font-semibold text-slate-900">
+              How to Use This {tool.shortName}
+            </h2>
+            <ol className="space-y-2.5 text-sm text-slate-600 list-decimal pl-5 leading-relaxed">
+              {tool.howToSteps.map((step, i) => (
+                <li key={i}>{step}</li>
+              ))}
+            </ol>
+          </div>
+
+          <div className="space-y-3">
+            <h2 className="font-display text-lg font-semibold text-slate-900">
+              Calculation Method &amp; US Standards
+            </h2>
+            <p className="text-sm text-slate-600 leading-relaxed">{tool.formulaNote}</p>
+          </div>
+        </section>
+      )}
 
       {/* FAQ Accordion */}
-      {tool.faqs.length > 0 && (
+      {faqs.length > 0 && (
         <section className="space-y-4 pt-4 border-t border-slate-200">
           <h2 className="font-display text-lg font-semibold text-slate-900">
             Frequently Asked Questions
           </h2>
           <div className="divide-y divide-slate-200 rounded-xl border border-slate-200 bg-white overflow-hidden">
-            {tool.faqs.map((faq, idx) => {
+            {faqs.map((faq, idx) => {
               const isOpen = openFaq === idx;
               return (
                 <div key={faq.question}>
@@ -171,11 +304,17 @@ export function ToolPage({ slug }: { slug: string }) {
       )}
 
       {/* Related Guides */}
-      {US_GUIDES.filter((g) => g.relatedToolSlug === tool.slug).length > 0 && (
+      {matchingGuides.length > 0 && (
         <section className="space-y-3 pt-4 border-t border-slate-200">
-          <h2 className="font-display text-lg font-semibold text-slate-900">Recommended Reading</h2>
+          <div className="flex items-center justify-between gap-2">
+            <h2 className="font-display text-lg font-semibold text-slate-900">Recommended Reading</h2>
+            <Link href="/guides" className="text-xs font-semibold text-blue-700 hover:underline inline-flex items-center gap-1">
+              <span>All Guides</span>
+              <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+            </Link>
+          </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            {US_GUIDES.filter((g) => g.relatedToolSlug === tool.slug).map((guide) => (
+            {matchingGuides.map((guide) => (
               <Link
                 key={guide.slug}
                 href={`/guides/${guide.slug}`}

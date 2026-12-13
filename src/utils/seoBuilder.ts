@@ -7,6 +7,7 @@ import {
   getToolBySlug,
 } from '../data/seoRoutes.ts';
 import { US_GUIDES, getGuideBySlug } from '../data/guidesData.ts';
+import { TOP_TOOLS_CONTENT } from '../data/topToolsContent.ts';
 
 export function escapeHtml(str: string): string {
   return str
@@ -28,6 +29,49 @@ export function getAllSeoRoutes(): string[] {
   ];
 }
 
+function buildOrganizationSchema(cleanBase: string) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'Organization',
+    name: 'Janz Media',
+    url: `${cleanBase}/`,
+    email: 'contact.janzmedia@gmail.com',
+    brand: {
+      '@type': 'Brand',
+      name: 'ClearKit',
+    },
+  };
+}
+
+function buildBreadcrumbSchema(
+  cleanBase: string,
+  items: { name: string; path: string }[]
+) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: items.map((item, idx) => ({
+      '@type': 'ListItem',
+      position: idx + 1,
+      name: item.name,
+      item: item.path === '/' ? `${cleanBase}/` : `${cleanBase}${item.path}`,
+    })),
+  };
+}
+
+function serializeSchemas(schemas: unknown[]): string[] {
+  return schemas
+    .filter((s): s is Record<string, unknown> => Boolean(s && typeof s === 'object'))
+    .map((schema) => {
+      if (!schema['@context'] || !schema['@type']) {
+        throw new Error(`Invalid JSON-LD schema missing @context/@type: ${JSON.stringify(schema)}`);
+      }
+      const json = JSON.stringify(schema);
+      JSON.parse(json);
+      return `<script type="application/ld+json">${json}</script>`;
+    });
+}
+
 export function buildSeoHead(
   reqPath: string,
   baseUrl: string
@@ -36,16 +80,21 @@ export function buildSeoHead(
   description: string;
   extraHead: string;
   fallbackHtml: string;
+  is404?: boolean;
 } {
   const cleanBase = baseUrl.replace(/\/+$/, '');
-  const cleanPath = reqPath.split('?')[0].replace(/\/+$/, '') || '/';
+  const cleanPath = reqPath.split('?')[0].split('#')[0].replace(/\/+$/, '') || '/';
   const canonicalUrl = cleanPath === '/' ? `${cleanBase}/` : `${cleanBase}${cleanPath}`;
+  const orgSchema = buildOrganizationSchema(cleanBase);
 
   if (cleanPath.startsWith('/tools/')) {
     const slug = cleanPath.replace('/tools/', '');
     const tool = getToolBySlug(slug);
     if (tool) {
       const cat = getCategoryBySlug(tool.category);
+      const editorial = TOP_TOOLS_CONTENT[tool.slug];
+      const faqs = editorial?.faqs ?? tool.faqs;
+
       const webAppSchema = {
         '@context': 'https://schema.org',
         '@type': 'WebApplication',
@@ -55,6 +104,11 @@ export function buildSeoHead(
         operatingSystem: 'All',
         description: tool.seoDescription,
         inLanguage: 'en-US',
+        publisher: {
+          '@type': 'Organization',
+          name: 'Janz Media',
+          url: `${cleanBase}/`,
+        },
         offers: {
           '@type': 'Offer',
           price: '0',
@@ -62,36 +116,18 @@ export function buildSeoHead(
         },
       };
 
-      const breadcrumbSchema = {
-        '@context': 'https://schema.org',
-        '@type': 'BreadcrumbList',
-        itemListElement: [
-          { '@type': 'ListItem', position: 1, name: 'Home', item: cleanBase },
-          ...(cat
-            ? [
-                {
-                  '@type': 'ListItem',
-                  position: 2,
-                  name: cat.shortLabel,
-                  item: `${cleanBase}/category/${cat.slug}`,
-                },
-              ]
-            : []),
-          {
-            '@type': 'ListItem',
-            position: cat ? 3 : 2,
-            name: tool.shortName,
-            item: canonicalUrl,
-          },
-        ],
-      };
+      const breadcrumbSchema = buildBreadcrumbSchema(cleanBase, [
+        { name: 'Home', path: '/' },
+        ...(cat ? [{ name: cat.shortLabel, path: `/category/${cat.slug}` }] : []),
+        { name: tool.shortName, path: cleanPath },
+      ]);
 
       const faqSchema =
-        tool.faqs.length > 0
+        faqs.length > 0
           ? {
               '@context': 'https://schema.org',
               '@type': 'FAQPage',
-              mainEntity: tool.faqs.map((faq) => ({
+              mainEntity: faqs.map((faq) => ({
                 '@type': 'Question',
                 name: faq.question,
                 acceptedAnswer: {
@@ -105,18 +141,6 @@ export function buildSeoHead(
       const fallbackHtml = `<main style="max-width:72rem;margin:0 auto;padding:2rem 1rem;font-family:system-ui,sans-serif">
   <h1>${escapeHtml(tool.name)}</h1>
   <p>${escapeHtml(tool.tagline)}</p>
-  <p>${escapeHtml(tool.searchIntentNote)}</p>
-  <h2>How to Use</h2>
-  <ol>${tool.howToSteps.map((s) => `<li>${escapeHtml(s)}</li>`).join('')}</ol>
-  <p>${escapeHtml(tool.formulaNote)}</p>
-  ${
-    tool.faqs.length > 0
-      ? `<h2>Frequently Asked Questions</h2>${tool.faqs
-          .map((f) => `<h3>${escapeHtml(f.question)}</h3><p>${escapeHtml(f.answer)}</p>`)
-          .join('')}`
-      : ''
-  }
-  <p><a href="${escapeHtml(cleanBase)}/">Back to ClearKit Home</a></p>
 </main>`;
 
       return {
@@ -126,14 +150,8 @@ export function buildSeoHead(
           `<link rel="canonical" href="${escapeHtml(canonicalUrl)}" />`,
           `<meta property="og:url" content="${escapeHtml(canonicalUrl)}" />`,
           `<meta name="keywords" content="${escapeHtml(tool.keywords.join(', '))}" />`,
-          `<script type="application/ld+json">${JSON.stringify(webAppSchema)}</script>`,
-          `<script type="application/ld+json">${JSON.stringify(breadcrumbSchema)}</script>`,
-          faqSchema
-            ? `<script type="application/ld+json">${JSON.stringify(faqSchema)}</script>`
-            : '',
-        ]
-          .filter(Boolean)
-          .join('\n    '),
+          ...serializeSchemas([orgSchema, webAppSchema, breadcrumbSchema, faqSchema]),
+        ].join('\n    '),
         fallbackHtml,
       };
     }
@@ -144,13 +162,23 @@ export function buildSeoHead(
     const cat = getCategoryBySlug(slug);
     if (cat) {
       const catTools = TOOLS_CATALOG.filter((t) => t.category === cat.slug);
-      const itemList = {
+      const collectionSchema = {
         '@context': 'https://schema.org',
         '@type': 'CollectionPage',
         name: cat.name,
         description: cat.seoDescription,
         url: canonicalUrl,
+        inLanguage: 'en-US',
+        publisher: {
+          '@type': 'Organization',
+          name: 'Janz Media',
+          url: `${cleanBase}/`,
+        },
       };
+      const breadcrumbSchema = buildBreadcrumbSchema(cleanBase, [
+        { name: 'Home', path: '/' },
+        { name: cat.shortLabel, path: cleanPath },
+      ]);
       const fallbackHtml = `<main style="max-width:72rem;margin:0 auto;padding:2rem 1rem;font-family:system-ui,sans-serif">
   <h1>${escapeHtml(cat.name)}</h1>
   <p>${escapeHtml(cat.intro)}</p>
@@ -167,7 +195,7 @@ export function buildSeoHead(
         extraHead: [
           `<link rel="canonical" href="${escapeHtml(canonicalUrl)}" />`,
           `<meta property="og:url" content="${escapeHtml(canonicalUrl)}" />`,
-          `<script type="application/ld+json">${JSON.stringify(itemList)}</script>`,
+          ...serializeSchemas([orgSchema, collectionSchema, breadcrumbSchema]),
         ].join('\n    '),
         fallbackHtml,
       };
@@ -175,18 +203,36 @@ export function buildSeoHead(
   }
 
   if (cleanPath === '/guides') {
+    const breadcrumbSchema = buildBreadcrumbSchema(cleanBase, [
+      { name: 'Home', path: '/' },
+      { name: 'US Guides', path: '/guides' },
+    ]);
+    const collectionSchema = {
+      '@context': 'https://schema.org',
+      '@type': 'CollectionPage',
+      name: 'US Money, Tax & Utility Guides',
+      description:
+        'Practical US guides explaining mortgage rules, paychecks, 401(k) matches, state sales taxes, PDF privacy, and everyday math.',
+      url: canonicalUrl,
+      inLanguage: 'en-US',
+      publisher: {
+        '@type': 'Organization',
+        name: 'Janz Media',
+        url: `${cleanBase}/`,
+      },
+    };
     const fallbackHtml = `<main style="max-width:72rem;margin:0 auto;padding:2rem 1rem;font-family:system-ui,sans-serif">
   <h1>US Money, Tax &amp; Utility Guides</h1>
-  <ul>${US_GUIDES.map(
-    (g) =>
-      `<li><a href="${escapeHtml(`${cleanBase}/guides/${g.slug}`)}">${escapeHtml(g.title)}</a> — ${escapeHtml(g.summary)}</li>`
-  ).join('')}</ul>
 </main>`;
     return {
       title: 'US Money, Tax & Utility Guides | ClearKit',
       description:
-        'Practical guides explaining US mortgage rules, bi-weekly paychecks, 0% sales tax states, 4.0 GPA math, and US time zones.',
-      extraHead: `<link rel="canonical" href="${escapeHtml(canonicalUrl)}" />\n    <meta property="og:url" content="${escapeHtml(canonicalUrl)}" />`,
+        'In-depth guides published by Janz Media explaining US mortgage rules, paychecks, 401(k)s, state sales taxes, PDF privacy, and everyday math.',
+      extraHead: [
+        `<link rel="canonical" href="${escapeHtml(canonicalUrl)}" />`,
+        `<meta property="og:url" content="${escapeHtml(canonicalUrl)}" />`,
+        ...serializeSchemas([orgSchema, collectionSchema, breadcrumbSchema]),
+      ].join('\n    '),
       fallbackHtml,
     };
   }
@@ -200,22 +246,27 @@ export function buildSeoHead(
         '@type': 'Article',
         headline: guide.title,
         description: guide.seoDescription,
+        mainEntityOfPage: canonicalUrl,
         inLanguage: 'en-US',
+        author: {
+          '@type': 'Organization',
+          name: 'Janz Media',
+          url: `${cleanBase}/`,
+        },
         publisher: {
           '@type': 'Organization',
-          name: 'ClearKit',
+          name: 'Janz Media',
+          url: `${cleanBase}/`,
         },
       };
+      const breadcrumbSchema = buildBreadcrumbSchema(cleanBase, [
+        { name: 'Home', path: '/' },
+        { name: 'US Guides', path: '/guides' },
+        { name: guide.categoryLabel, path: cleanPath },
+      ]);
       const fallbackHtml = `<main style="max-width:72rem;margin:0 auto;padding:2rem 1rem;font-family:system-ui,sans-serif">
   <h1>${escapeHtml(guide.title)}</h1>
   <p>${escapeHtml(guide.summary)}</p>
-  ${guide.sections
-    .map(
-      (sec) =>
-        `<h2>${escapeHtml(sec.heading)}</h2>${sec.body.map((p) => `<p>${escapeHtml(p)}</p>`).join('')}`
-    )
-    .join('')}
-  <p><a href="${escapeHtml(`${cleanBase}/tools/${guide.relatedToolSlug}`)}">Open ${escapeHtml(guide.relatedToolName)}</a></p>
 </main>`;
       return {
         title: guide.seoTitle,
@@ -223,7 +274,7 @@ export function buildSeoHead(
         extraHead: [
           `<link rel="canonical" href="${escapeHtml(canonicalUrl)}" />`,
           `<meta property="og:url" content="${escapeHtml(canonicalUrl)}" />`,
-          `<script type="application/ld+json">${JSON.stringify(articleSchema)}</script>`,
+          ...serializeSchemas([orgSchema, articleSchema, breadcrumbSchema]),
         ].join('\n    '),
         fallbackHtml,
       };
@@ -232,64 +283,106 @@ export function buildSeoHead(
 
   const staticPage = getStaticPageByPath(cleanPath);
   if (staticPage) {
+    const breadcrumbSchema = buildBreadcrumbSchema(cleanBase, [
+      { name: 'Home', path: '/' },
+      { name: staticPage.title, path: cleanPath },
+    ]);
     const fallbackHtml = `<main style="max-width:72rem;margin:0 auto;padding:2rem 1rem;font-family:system-ui,sans-serif">
   <h1>${escapeHtml(staticPage.title)}</h1>
   <p>${escapeHtml(staticPage.seoDescription)}</p>
-  <p><a href="${escapeHtml(cleanBase)}/">Return to ClearKit</a></p>
 </main>`;
     return {
       title: staticPage.seoTitle,
       description: staticPage.seoDescription,
-      extraHead: `<link rel="canonical" href="${escapeHtml(canonicalUrl)}" />\n    <meta property="og:url" content="${escapeHtml(canonicalUrl)}" />`,
+      extraHead: [
+        `<link rel="canonical" href="${escapeHtml(canonicalUrl)}" />`,
+        `<meta property="og:url" content="${escapeHtml(canonicalUrl)}" />`,
+        ...serializeSchemas([orgSchema, breadcrumbSchema]),
+      ].join('\n    '),
       fallbackHtml,
     };
   }
 
   if (cleanPath === '/all-tools') {
+    const breadcrumbSchema = buildBreadcrumbSchema(cleanBase, [
+      { name: 'Home', path: '/' },
+      { name: 'All Tools Directory', path: '/all-tools' },
+    ]);
+    const collectionSchema = {
+      '@context': 'https://schema.org',
+      '@type': 'CollectionPage',
+      name: `All ${TOOLS_CATALOG.length} Free Daily Online Tools & Calculators`,
+      description: `Browse all ${TOOLS_CATALOG.length} free browser-based US calculators, PDF tools, image utilities, and developer utilities published by Janz Media.`,
+      url: canonicalUrl,
+      inLanguage: 'en-US',
+      publisher: {
+        '@type': 'Organization',
+        name: 'Janz Media',
+        url: `${cleanBase}/`,
+      },
+    };
     const fallbackHtml = `<main style="max-width:72rem;margin:0 auto;padding:2rem 1rem;font-family:system-ui,sans-serif">
   <h1>All ${TOOLS_CATALOG.length} Free Daily Online Tools &amp; Calculators</h1>
-  <ul>${TOOLS_CATALOG.map(
-    (t) =>
-      `<li><a href="${escapeHtml(`${cleanBase}/tools/${t.slug}`)}">${escapeHtml(t.name)}</a> — ${escapeHtml(t.tagline)}</li>`
-  ).join('')}</ul>
 </main>`;
     return {
       title: `All ${TOOLS_CATALOG.length} Free Daily Online Tools & Calculators Directory | ClearKit`,
       description: `Browse all ${TOOLS_CATALOG.length} free, fast-loading US calculators, PDF tools, image utilities, and developer tools indexed by ClearKit.`,
-      extraHead: `<link rel="canonical" href="${escapeHtml(canonicalUrl)}" />\n    <meta property="og:url" content="${escapeHtml(canonicalUrl)}" />`,
+      extraHead: [
+        `<link rel="canonical" href="${escapeHtml(canonicalUrl)}" />`,
+        `<meta property="og:url" content="${escapeHtml(canonicalUrl)}" />`,
+        ...serializeSchemas([orgSchema, collectionSchema, breadcrumbSchema]),
+      ].join('\n    '),
       fallbackHtml,
     };
   }
 
-  const siteSchema = {
-    '@context': 'https://schema.org',
-    '@type': 'WebSite',
-    name: 'ClearKit',
-    url: `${cleanBase}/`,
-    description:
-      'Free, fast-loading daily calculators, unit converters, text utilities, and developer tools built for US standards.',
-    inLanguage: 'en-US',
-  };
+  if (cleanPath === '/') {
+    const siteSchema = {
+      '@context': 'https://schema.org',
+      '@type': 'WebSite',
+      name: 'ClearKit',
+      url: `${cleanBase}/`,
+      description:
+        'Free, fast-loading daily calculators, unit converters, text utilities, and developer tools built for US standards by Janz Media.',
+      inLanguage: 'en-US',
+      publisher: {
+        '@type': 'Organization',
+        name: 'Janz Media',
+        url: `${cleanBase}/`,
+      },
+    };
 
-  const homeFallback = `<main style="max-width:72rem;margin:0 auto;padding:2rem 1rem;font-family:system-ui,sans-serif">
+    const homeFallback = `<main style="max-width:72rem;margin:0 auto;padding:2rem 1rem;font-family:system-ui,sans-serif">
   <h1>ClearKit – Free Daily Online Tools &amp; Calculators (US)</h1>
   <p>Free, fast-loading daily calculators, unit converters, text utilities, and developer tools built for US standards.</p>
-  <ul>${TOOLS_CATALOG.map(
-    (t) =>
-      `<li><a href="${escapeHtml(`${cleanBase}/tools/${t.slug}`)}">${escapeHtml(t.name)}</a> — ${escapeHtml(t.tagline)}</li>`
-  ).join('')}</ul>
 </main>`;
 
+    return {
+      title: 'ClearKit – Free Daily Online Tools & Calculators (US)',
+      description:
+        'Free, fast-loading daily calculators, unit converters, text utilities, and developer tools built for US standards. Instant results with zero sign-up.',
+      extraHead: [
+        `<link rel="canonical" href="${escapeHtml(canonicalUrl)}" />`,
+        `<meta property="og:url" content="${escapeHtml(canonicalUrl)}" />`,
+        ...serializeSchemas([orgSchema, siteSchema]),
+      ].join('\n    '),
+      fallbackHtml: homeFallback,
+    };
+  }
+
   return {
-    title: 'ClearKit – Free Daily Online Tools & Calculators (US)',
-    description:
-      'Free, fast-loading daily calculators, unit converters, text utilities, and developer tools built for US standards. Instant results with zero sign-up.',
+    title: 'Page Not Found | ClearKit',
+    description: `The requested page could not be found. Explore all ${TOOLS_CATALOG.length} free US calculators and utilities on ClearKit.`,
+    is404: true,
     extraHead: [
-      `<link rel="canonical" href="${escapeHtml(canonicalUrl)}" />`,
-      `<meta property="og:url" content="${escapeHtml(canonicalUrl)}" />`,
-      `<script type="application/ld+json">${JSON.stringify(siteSchema)}</script>`,
+      `<meta name="robots" content="noindex, follow" />`,
+      `<meta property="og:url" content="${escapeHtml(`${cleanBase}/`)}" />`,
+      ...serializeSchemas([orgSchema]),
     ].join('\n    '),
-    fallbackHtml: homeFallback,
+    fallbackHtml: `<main style="max-width:72rem;margin:0 auto;padding:2rem 1rem;font-family:system-ui,sans-serif">
+  <h1>Page Not Found</h1>
+  <p><a href="${escapeHtml(`${cleanBase}/`)}">Go to ClearKit Homepage</a></p>
+</main>`,
   };
 }
 
@@ -297,9 +390,9 @@ export function injectSeoIntoHtml(
   html: string,
   reqPath: string,
   baseUrl: string,
-  includeRootFallback = false
+  renderedRootHtml?: string
 ): string {
-  const { title, description, extraHead, fallbackHtml } = buildSeoHead(reqPath, baseUrl);
+  const { title, description, extraHead, is404 } = buildSeoHead(reqPath, baseUrl);
   const safeTitle = escapeHtml(title);
   const safeDesc = escapeHtml(description);
 
@@ -332,24 +425,17 @@ export function injectSeoIntoHtml(
     )
     .replace('<!--__SEO_HEAD__-->', extraHead);
 
-  if (includeRootFallback) {
-    const emblemSrc = `${cleanBase}/assets/aistudio/Blue_C_Wrench_Tech_Emblem_9889a1c1.png`;
-    const bootShell = `<div style="min-height:100vh;background:#f8fafc;font-family:'Plus Jakarta Sans',system-ui,-apple-system,sans-serif">
-      <div style="height:64px;background:rgba(255,255,255,0.92);border-bottom:1px solid #e2e8f0;display:flex;align-items:center">
-        <div style="max-width:72rem;width:100%;margin:0 auto;padding:0 1.5rem;display:flex;align-items:center;gap:10px">
-          <img src="${escapeHtml(emblemSrc)}" alt="ClearKit" width="32" height="32" style="width:32px;height:32px;object-fit:contain" />
-          <span style="font-size:1.125rem;font-weight:700;letter-spacing:-0.02em;color:#0B3AA8">ClearKit</span>
-        </div>
-      </div>
-      <div style="max-width:72rem;margin:0 auto;padding:2.5rem 1.5rem">
-        <div style="height:18px;width:220px;background:#e2e8f0;border-radius:6px;margin-bottom:14px"></div>
-        <div style="height:36px;width:min(520px,90%);background:#e2e8f0;border-radius:8px;margin-bottom:12px"></div>
-        <div style="height:16px;width:min(420px,75%);background:#eef2f6;border-radius:6px"></div>
-      </div>
-    </div>`;
+  if (is404) {
+    out = out.replace(
+      /<meta\s+name="robots"\s+content="index, follow"\s*\/?>/i,
+      '<meta name="robots" content="noindex, follow" />'
+    );
+  }
+
+  if (renderedRootHtml) {
     out = out.replace(
       '<div id="root"></div>',
-      `<div id="root">${bootShell}</div>\n    <noscript>${fallbackHtml}</noscript>`
+      `<div id="root" data-ssr-prerendered="true">${renderedRootHtml}</div>`
     );
   }
 

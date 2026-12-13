@@ -188,7 +188,7 @@ export function BmiCalculator() {
 
 export function QrCodeGenerator() {
   const [mode, setMode] = useState<'url' | 'wifi' | 'text'>('url');
-  const [urlVal, setUrlVal] = useState('https://clearkit.io');
+  const [urlVal, setUrlVal] = useState('https://clearkit.janztales.online');
   const [wifiSsid, setWifiSsid] = useState('HomeNetwork');
   const [wifiPass, setWifiPass] = useState('SecurePass2026');
   const [wifiEnc, setWifiEnc] = useState<'WPA' | 'WEP' | 'nopass'>('WPA');
@@ -200,7 +200,7 @@ export function QrCodeGenerator() {
   const [svgMarkup, setSvgMarkup] = useState('');
 
   const payload = useMemo(() => {
-    if (mode === 'url') return urlVal.trim() || 'https://clearkit.io';
+    if (mode === 'url') return urlVal.trim() || 'https://clearkit.janztales.online';
     if (mode === 'wifi') return `WIFI:T:${wifiEnc};S:${wifiSsid};P:${wifiPass};;`;
     return textVal || 'ClearKit';
   }, [mode, urlVal, wifiSsid, wifiPass, wifiEnc, textVal]);
@@ -396,6 +396,8 @@ export function QrCodeGenerator() {
           <img
             src={pngUrl}
             alt="Generated QR code"
+            width={224}
+            height={224}
             referrerPolicy="no-referrer"
             className="w-56 h-56 rounded-lg border border-slate-100 object-contain"
           />
@@ -603,6 +605,8 @@ export function ImageCompressor() {
               <img
                 src={compressedUrl}
                 alt="Compressed preview"
+                width={outDims?.w || 96}
+                height={outDims?.h || 96}
                 referrerPolicy="no-referrer"
                 className="h-24 w-auto rounded-lg border border-slate-200 object-contain"
               />

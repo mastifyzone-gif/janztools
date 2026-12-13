@@ -11,8 +11,9 @@ const WORDS = [
 ];
 
 function secureRandomInt(max: number): number {
+  if (max <= 1) return 0;
   const arr = new Uint32Array(1);
-  const limit = Math.floor(0xffffffff / max) * max;
+  const limit = Math.floor(0x100000000 / max) * max;
   let val = 0;
   do {
     crypto.getRandomValues(arr);
@@ -566,7 +567,7 @@ export function UuidHashGenerator() {
 export function UrlEncoderTool() {
   const [mode, setMode] = useState<'encode' | 'decode'>('encode');
   const [componentMode, setComponentMode] = useState(true);
-  const [input, setInput] = useState('https://clearkit.io/tools/mortgage-calculator?price=425000&note=US 30-Yr Fixed');
+  const [input, setInput] = useState('https://clearkit.janztales.online/tools/mortgage-calculator?price=425000&note=US 30-Yr Fixed');
 
   const { output, error } = useMemo(() => {
     try {

@@ -280,7 +280,7 @@ export function WifiQrGenerator() {
       </div>
 
       <div className="flex flex-col items-center p-5 rounded-xl border border-slate-200 bg-slate-50 space-y-3">
-        {qrUrl && <img src={qrUrl} alt="Wi-Fi QR Code" className="w-48 h-48 rounded-lg bg-white p-2 border border-slate-200" />}
+        {qrUrl && <img src={qrUrl} alt="Wi-Fi QR Code" width={192} height={192} className="w-48 h-48 rounded-lg bg-white p-2 border border-slate-200" />}
         {qrUrl && (
           <a href={qrUrl} download={`wifi-${ssid || 'qr'}.png`} className="inline-flex items-center gap-2 px-4 py-2 text-xs font-semibold rounded-lg bg-blue-700 text-white hover:bg-blue-800">
             <Download className="w-3.5 h-3.5" /> Download Wi-Fi QR PNG

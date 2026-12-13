@@ -14,7 +14,7 @@ import {
   getStaticPageByPath,
   getToolBySlug,
 } from '../data/seoRoutes';
-import { getGuideBySlug } from '../data/guidesData';
+import { getGuideMetaBySlug } from '../data/guidesIndex';
 
 interface RouterContextValue {
   path: string;
@@ -28,13 +28,13 @@ const RouterContext = createContext<RouterContextValue>({
 
 const BASE_PATH = (import.meta.env.BASE_URL || '/').replace(/\/+$/, '');
 
-function normalizePath(raw: string): string {
+export function normalizePath(raw: string): string {
   let clean = raw.split('?')[0].split('#')[0];
   clean = clean.replace(/\/index\.html$/i, '').replace(/\.html$/i, '').replace(/\/+$/, '');
   return clean || '/';
 }
 
-function stripBase(pathname: string): string {
+export function stripBase(pathname: string): string {
   const clean = normalizePath(pathname);
   if (!BASE_PATH) return clean;
   if (clean === BASE_PATH) return '/';
@@ -51,39 +51,50 @@ function withBase(routePath: string): string {
 }
 
 function syncClientSeo(pathname: string) {
-  let title = 'ClearKit – Free Daily Online Tools & Calculators (US)';
-  let description =
-    'Free, fast-loading daily calculators, unit converters, text utilities, and developer tools built for US standards. Instant results with zero sign-up.';
+  let title = 'Page Not Found | ClearKit';
+  let description = `The requested page could not be found. Browse all ${TOOLS_CATALOG.length} free US calculators and utilities on ClearKit.`;
+  let isNotFound = true;
 
   const staticPage = getStaticPageByPath(pathname);
-  if (pathname.startsWith('/tools/')) {
+  if (pathname === '/') {
+    title = 'ClearKit – Free Daily Online Tools & Calculators (US)';
+    description =
+      'Free, fast-loading daily calculators, unit converters, text utilities, and developer tools built for US standards. Instant results with zero sign-up.';
+    isNotFound = false;
+  } else if (pathname.startsWith('/tools/')) {
     const tool = getToolBySlug(pathname.replace('/tools/', ''));
     if (tool) {
       title = tool.seoTitle;
       description = tool.seoDescription;
+      isNotFound = false;
     }
   } else if (pathname.startsWith('/category/')) {
     const cat = getCategoryBySlug(pathname.replace('/category/', ''));
     if (cat) {
       title = cat.seoTitle;
       description = cat.seoDescription;
+      isNotFound = false;
     }
   } else if (pathname === '/guides') {
     title = 'US Money, Tax & Utility Guides | ClearKit';
     description =
-      'Practical guides explaining US mortgage rules, bi-weekly paychecks, 0% sales tax states, 4.0 GPA math, and US time zones.';
+      'In-depth guides published by Janz Media explaining US mortgage rules, paychecks, 401(k)s, state sales taxes, PDF privacy, and everyday math.';
+    isNotFound = false;
   } else if (pathname.startsWith('/guides/')) {
-    const guide = getGuideBySlug(pathname.replace('/guides/', ''));
+    const guide = getGuideMetaBySlug(pathname.replace('/guides/', ''));
     if (guide) {
       title = guide.seoTitle;
       description = guide.seoDescription;
+      isNotFound = false;
     }
   } else if (staticPage) {
     title = staticPage.seoTitle;
     description = staticPage.seoDescription;
+    isNotFound = false;
   } else if (pathname === '/all-tools') {
     title = `All ${TOOLS_CATALOG.length} Free Daily Online Tools & Calculators Directory | ClearKit`;
     description = `Browse all ${TOOLS_CATALOG.length} free, fast-loading US calculators, PDF tools, image utilities, and developer tools indexed by ClearKit.`;
+    isNotFound = false;
   }
 
   document.title = title;
@@ -96,6 +107,7 @@ function syncClientSeo(pathname: string) {
   setMeta('meta[property="og:description"]', description);
   setMeta('meta[name="twitter:title"]', title);
   setMeta('meta[name="twitter:description"]', description);
+  setMeta('meta[name="robots"]', isNotFound ? 'noindex, follow' : 'index, follow');
 
   const externalPath = withBase(pathname);
   const canonicalUrl = `${window.location.origin}${externalPath}`;
@@ -104,8 +116,18 @@ function syncClientSeo(pathname: string) {
   setMeta('meta[property="og:url"]', canonicalUrl);
 }
 
-export function RouterProvider({ children }: { children: ReactNode }) {
-  const [path, setPath] = useState<string>(() => stripBase(window.location.pathname));
+export function RouterProvider({
+  children,
+  initialPath,
+}: {
+  children: ReactNode;
+  initialPath?: string;
+}) {
+  const [path, setPath] = useState<string>(() => {
+    if (initialPath !== undefined) return normalizePath(initialPath);
+    if (typeof window !== 'undefined') return stripBase(window.location.pathname);
+    return '/';
+  });
 
   useEffect(() => {
     syncClientSeo(path);
@@ -122,11 +144,13 @@ export function RouterProvider({ children }: { children: ReactNode }) {
   const navigate = useCallback((to: string) => {
     const nextRoute = normalizePath(to);
     const nextUrl = withBase(nextRoute);
-    if (nextRoute !== stripBase(window.location.pathname)) {
-      window.history.pushState({}, '', nextUrl);
-      setPath(nextRoute);
+    if (typeof window !== 'undefined') {
+      if (nextRoute !== stripBase(window.location.pathname)) {
+        window.history.pushState({}, '', nextUrl);
+        setPath(nextRoute);
+      }
+      window.scrollTo({ top: 0, behavior: 'auto' });
     }
-    window.scrollTo({ top: 0, behavior: 'auto' });
   }, []);
 
   return <RouterContext.Provider value={{ path, navigate }}>{children}</RouterContext.Provider>;

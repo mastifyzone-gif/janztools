@@ -1,4 +1,4 @@
-const LOGO_SRC = `${import.meta.env.BASE_URL}assets/aistudio/Blue_C_Wrench_Tech_Emblem_9889a1c1.png`;
+const LOGO_SRC = `${import.meta.env.BASE_URL}assets/emblem-128.png`;
 
 export function BrandLogo({
   size = 'md',
@@ -7,6 +7,7 @@ export function BrandLogo({
   size?: 'sm' | 'md' | 'lg';
   showSubtitle?: boolean;
 }) {
+  const dim = size === 'lg' ? 40 : size === 'sm' ? 28 : 32;
   const iconClass =
     size === 'lg' ? 'w-10 h-10 rounded-xl' : size === 'sm' ? 'w-7 h-7 rounded-lg' : 'w-8 h-8 rounded-lg';
   const textClass =
@@ -17,6 +18,9 @@ export function BrandLogo({
       <img
         src={LOGO_SRC}
         alt="ClearKit emblem"
+        width={dim}
+        height={dim}
+        decoding="async"
         className={`${iconClass} object-contain bg-white ring-1 ring-slate-200/80 p-0.5 shadow-xs shrink-0`}
       />
       <span className="flex flex-col leading-none">

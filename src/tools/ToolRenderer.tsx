@@ -1,4 +1,4 @@
-import { lazy, Suspense } from 'react';
+import { lazy, Suspense, useEffect, useState } from 'react';
 
 const MortgageCalculator = lazy(() => import('./FinanceTools').then((m) => ({ default: m.MortgageCalculator })));
 const SalaryHourlyCalculator = lazy(() => import('./FinanceTools').then((m) => ({ default: m.SalaryHourlyCalculator })));
@@ -108,19 +108,29 @@ const UsMockDataGeneratorTool = lazy(() => import('./ProductivityCreatorExtraToo
 
 function ToolSkeleton() {
   return (
-    <div className="space-y-4 animate-pulse" aria-busy="true" aria-label="Loading tool">
+    <div className="min-h-[260px] space-y-4 animate-pulse" aria-busy="true" aria-label="Loading tool">
       <div className="h-10 bg-slate-100 rounded-lg w-2/3" />
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
         <div className="h-24 bg-slate-100 rounded-xl" />
         <div className="h-24 bg-slate-100 rounded-xl" />
         <div className="h-24 bg-slate-100 rounded-xl" />
       </div>
-      <div className="h-44 bg-slate-100 rounded-xl" />
+      <div className="h-32 bg-slate-100 rounded-xl" />
     </div>
   );
 }
 
 export function ToolRenderer({ slug }: { slug: string }) {
+  const [mounted, setMounted] = useState(false);
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
+
+  if (!mounted) {
+    return <ToolSkeleton />;
+  }
+
   const renderTool = () => {
     switch (slug) {
       case 'mortgage-calculator': return <MortgageCalculator />;

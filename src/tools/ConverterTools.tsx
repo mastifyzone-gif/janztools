@@ -98,7 +98,7 @@ export function UnitConverter() {
   const converted = toUnit.fromBase(baseVal);
   const formatNum = (n: number) => {
     if (!Number.isFinite(n)) return '0';
-    return Number(n.toPrecision(7)).toLocaleString('en-US', { maximumFractionDigits: 6 });
+    return Number(n.toPrecision(7)).toLocaleString('en-US', { maximumFractionDigits: 8 });
   };
 
   return (

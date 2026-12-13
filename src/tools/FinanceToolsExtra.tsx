@@ -13,13 +13,18 @@ export function Retirement401kCalculator() {
   const calc = useMemo(() => {
     const years = Math.max(1, retireAge - age);
     const months = years * 12;
-    const r = annualReturn / 100 / 12;
-    const monthlySelf = (salary * (contribPct / 100)) / 12;
-    const monthlyMatch = (salary * (matchPct / 100)) / 12;
+    const safeSalary = Math.max(0, salary);
+    const safeSelfPct = Math.max(0, contribPct);
+    const safeMatchPct = Math.max(0, matchPct);
+    const safeCurrent = Math.max(0, currentBalance);
+    const r = Math.max(0, annualReturn) / 100 / 12;
+    const annualSelf = safeSalary * (safeSelfPct / 100);
+    const monthlySelf = annualSelf / 12;
+    const monthlyMatch = (safeSalary * (safeMatchPct / 100)) / 12;
     const monthlyTotal = monthlySelf + monthlyMatch;
 
-    let balance = currentBalance;
-    let totalSelf = currentBalance;
+    let balance = safeCurrent;
+    let totalSelf = safeCurrent;
     let totalMatch = 0;
 
     for (let i = 0; i < months; i++) {
@@ -31,11 +36,12 @@ export function Retirement401kCalculator() {
     const totalGrowth = Math.max(0, balance - totalSelf - totalMatch);
     const monthly4Pct = (balance * 0.04) / 12;
 
-    return { balance, totalSelf, totalMatch, totalGrowth, years, monthly4Pct };
+    return { balance, totalSelf, totalMatch, totalGrowth, years, monthly4Pct, annualSelf };
   }, [age, retireAge, salary, contribPct, matchPct, currentBalance, annualReturn]);
 
   const selfWidth = calc.balance > 0 ? (calc.totalSelf / calc.balance) * 100 : 34;
   const matchWidth = calc.balance > 0 ? (calc.totalMatch / calc.balance) * 100 : 16;
+  const growthPct = Math.max(0, Math.round(100 - Math.round(selfWidth) - Math.round(matchWidth)));
 
   return (
     <div className="space-y-6">
@@ -66,6 +72,12 @@ export function Retirement401kCalculator() {
         </div>
       </div>
 
+      {calc.annualSelf > 23500 && (
+        <div className="p-3.5 rounded-xl border border-amber-200 bg-amber-50 text-xs text-amber-900">
+          Note: Your employee contribution ({formatUSD(calc.annualSelf, 0)}/yr) exceeds the standard IRS 2025 401(k) elective deferral cap of $23,500 (excluding age 50+ catch-up contributions or after-tax Mega Backdoor Roth plans).
+        </div>
+      )}
+
       <div>
         <div className="flex justify-between text-xs text-slate-600 mb-1.5">
           <span>Expected Annual Return: <strong className="font-mono">{annualReturn}%</strong></span>
@@ -85,7 +97,7 @@ export function Retirement401kCalculator() {
         <div className="flex justify-between text-xs text-slate-600">
           <span>Your Contributions ({Math.round(selfWidth)}%)</span>
           <span>Employer Match ({Math.round(matchWidth)}%)</span>
-          <span>Compound Growth ({Math.max(0, 100 - Math.round(selfWidth) - Math.round(matchWidth))}%)</span>
+          <span>Compound Growth ({growthPct}%)</span>
         </div>
         <div className="h-3 rounded-full overflow-hidden bg-emerald-500 flex">
           <div className="bg-blue-700 h-full" style={{ width: `${selfWidth}%` }} />

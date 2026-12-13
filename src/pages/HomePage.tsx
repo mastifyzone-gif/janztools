@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { ArrowRight, Search } from 'lucide-react';
 import { CATEGORIES, TOOLS_CATALOG, getToolBySlug, type CategorySlug } from '../data/seoRoutes';
-import { US_GUIDES } from '../data/guidesData';
+import { US_GUIDES_META } from '../data/guidesIndex';
 import { ToolCard } from '../components/ToolCard';
 import { Link } from '../utils/router';
 import { searchTools } from '../utils/smartSearch';
@@ -418,13 +418,13 @@ export function HomePage() {
             href="/guides"
             className="hidden sm:inline-flex items-center gap-1.5 text-xs font-semibold text-blue-700 hover:underline whitespace-nowrap shrink-0"
           >
-            <span>All {US_GUIDES.length} guides</span>
+            <span>All {US_GUIDES_META.length} guides</span>
             <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
           </Link>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-          {US_GUIDES.slice(0, 3).map((guide) => (
+          {US_GUIDES_META.slice(0, 3).map((guide) => (
             <Link
               key={guide.slug}
               href={`/guides/${guide.slug}`}

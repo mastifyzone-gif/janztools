@@ -265,7 +265,7 @@ export function ImagesToPdfTool() {
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
             {images.map((img, i) => (
               <div key={`${img.name}-${i}`} className="relative rounded-xl border border-slate-200 overflow-hidden bg-white p-2">
-                <img src={img.url} alt={img.name} className="w-full h-28 object-cover rounded-lg" />
+                <img src={img.url} alt={img.name} width={160} height={112} className="w-full h-28 object-cover rounded-lg" />
                 <div className="mt-1.5 flex items-center justify-between gap-1">
                   <span className="text-[11px] text-slate-600 truncate">{i + 1}. {img.name}</span>
                   <button type="button" onClick={() => setImages((p) => p.filter((_, idx) => idx !== i))} className="text-rose-600 p-1" aria-label="Remove image"><Trash2 className="w-3.5 h-3.5" /></button>

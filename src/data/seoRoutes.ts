@@ -50,30 +50,37 @@ export const STATIC_PAGES: StaticPageMeta[] = [
   {
     path: '/about',
     title: 'About ClearKit',
-    seoTitle: 'About ClearKit – Standards, Accuracy & Browser Privacy',
+    seoTitle: 'About ClearKit – Janz Media Publisher, Accuracy & Browser Privacy',
     seoDescription:
-      'Learn how ClearKit builds fast, privacy-first daily calculators and web utilities calibrated for US financial, measurement, and educational standards.',
+      'Learn how ClearKit by Janz Media builds free, privacy-first daily calculators and web utilities calibrated for US financial, measurement, and educational standards.',
   },
   {
     path: '/privacy-policy',
     title: 'Privacy Policy',
-    seoTitle: 'Privacy Policy | ClearKit',
+    seoTitle: 'Privacy Policy | ClearKit by Janz Media',
     seoDescription:
-      'ClearKit Privacy Policy: all calculator inputs and files stay on your device. Read our US CCPA-aligned data and cookie disclosures.',
+      'ClearKit Privacy Policy: browser-only computation, self-hosted fonts, localStorage use, and future Google AdSense cookie disclosures by Janz Media.',
   },
   {
     path: '/terms',
     title: 'Terms of Service',
-    seoTitle: 'Terms of Service & Disclaimers | ClearKit',
+    seoTitle: 'Terms of Service | ClearKit by Janz Media',
     seoDescription:
-      'Review ClearKit Terms of Service and informational disclaimers for financial, health, and everyday online calculators.',
+      'Review ClearKit Terms of Service, acceptable use rules, and informational calculator guidelines published by Janz Media.',
+  },
+  {
+    path: '/disclaimer',
+    title: 'Disclaimer',
+    seoTitle: 'Disclaimer – Educational Estimates & Non-Advisory Notice | ClearKit',
+    seoDescription:
+      'ClearKit calculators and guides provide general mathematical estimates only and are not financial, tax, legal, medical, or investment advice.',
   },
   {
     path: '/contact',
     title: 'Contact Us',
-    seoTitle: 'Contact ClearKit – Feedback & Tool Requests',
+    seoTitle: 'Contact ClearKit (Janz Media) – Feedback & Support',
     seoDescription:
-      'Contact the ClearKit team to report a calculation bug, suggest a new daily tool, or inquire about partnerships.',
+      'Contact Janz Media at contact.janzmedia@gmail.com for ClearKit formula feedback, bug reports, corrections, or publishing inquiries.',
   },
 ];
 

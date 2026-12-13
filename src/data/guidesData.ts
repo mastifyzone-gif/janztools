@@ -1,3 +1,6 @@
+import { LONG_GUIDES_PART_1 } from './longGuidesPart1';
+import { LONG_GUIDES_PART_2 } from './longGuidesPart2';
+
 export interface GuideMeta {
   slug: string;
   title: string;
@@ -12,7 +15,7 @@ export interface GuideMeta {
   sections: { heading: string; body: string[] }[];
 }
 
-export const US_GUIDES: GuideMeta[] = [
+export const ORIGINAL_GUIDES: GuideMeta[] = [
   {
     slug: 'how-much-house-can-i-afford-usa',
     title: 'How Much House Can I Afford? The US 28/36 Rule Explained',
@@ -240,6 +243,8 @@ export const US_GUIDES: GuideMeta[] = [
     ],
   },
 ];
+
+export const US_GUIDES: GuideMeta[] = [...LONG_GUIDES_PART_1, ...LONG_GUIDES_PART_2, ...ORIGINAL_GUIDES];
 
 export function getGuideBySlug(slug: string): GuideMeta | undefined {
   return US_GUIDES.find((g) => g.slug === slug);

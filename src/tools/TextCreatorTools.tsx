@@ -48,7 +48,7 @@ export function YouTubeThumbnailTitleTool() {
             { label: 'High Quality (480×360)', img: `https://i.ytimg.com/vi/${videoId}/hqdefault.jpg` },
           ].map((item) => (
             <div key={item.label} className="rounded-xl border border-slate-200 bg-white p-3 space-y-2">
-              <img src={item.img} alt={item.label} className="w-full rounded-lg border border-slate-100" />
+              <img src={item.img} alt={item.label} width={480} height={270} loading="lazy" className="w-full h-auto rounded-lg border border-slate-100" />
               <div className="flex items-center justify-between gap-2 text-xs">
                 <span className="font-medium text-slate-700">{item.label}</span>
                 <a href={item.img} target="_blank" rel="noopener noreferrer" className="font-semibold text-blue-700 hover:underline">Open Full Image</a>
@@ -63,7 +63,7 @@ export function YouTubeThumbnailTitleTool() {
 
 export function SerpMetaPreviewTool() {
   const [title, setTitle] = useState('Free US Mortgage Calculator – Monthly Payment & PMI | ClearKit');
-  const [url, setUrl] = useState('https://clearkit.tools/tools/mortgage-calculator');
+  const [url, setUrl] = useState('https://clearkit.janztales.online/tools/mortgage-calculator');
   const [desc, setDesc] = useState('Calculate your estimated monthly US mortgage payment including principal, interest, property tax, insurance, and PMI in seconds.');
 
   const metaSnippet = `<title>${title}</title>\n<meta name="description" content="${desc}" />`;

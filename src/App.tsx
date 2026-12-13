@@ -1,15 +1,32 @@
-import { useEffect, useState } from 'react';
+import { lazy, Suspense, useEffect, useState } from 'react';
 import { RouterProvider, useRouter, Link } from './utils/router';
 import { SiteHeader } from './components/SiteHeader';
 import { SiteFooter } from './components/SiteFooter';
-import { SearchModal } from './components/SearchModal';
-import { HomePage } from './pages/HomePage';
-import { CategoryPage } from './pages/CategoryPage';
-import { ToolPage } from './pages/ToolPage';
-import { AllToolsPage } from './pages/AllToolsPage';
-import { AboutPage, ContactPage, PrivacyPolicyPage, TermsPage } from './pages/LegalPages';
-import { GuideDetailPage, GuidesIndexPage } from './pages/GuidesPage';
+import { ConsentBanner } from './components/ConsentBanner';
 import { TOOLS_CATALOG } from './data/seoRoutes';
+
+const SearchModal = lazy(() => import('./components/SearchModal').then((m) => ({ default: m.SearchModal })));
+const HomePage = lazy(() => import('./pages/HomePage').then((m) => ({ default: m.HomePage })));
+const AllToolsPage = lazy(() => import('./pages/AllToolsPage').then((m) => ({ default: m.AllToolsPage })));
+const CategoryPage = lazy(() => import('./pages/CategoryPage').then((m) => ({ default: m.CategoryPage })));
+const ToolPage = lazy(() => import('./pages/ToolPage').then((m) => ({ default: m.ToolPage })));
+const GuidesIndexPage = lazy(() => import('./pages/GuidesPage').then((m) => ({ default: m.GuidesIndexPage })));
+const GuideDetailPage = lazy(() => import('./pages/GuidesPage').then((m) => ({ default: m.GuideDetailPage })));
+const AboutPage = lazy(() => import('./pages/LegalPages').then((m) => ({ default: m.AboutPage })));
+const PrivacyPolicyPage = lazy(() => import('./pages/LegalPages').then((m) => ({ default: m.PrivacyPolicyPage })));
+const TermsPage = lazy(() => import('./pages/LegalPages').then((m) => ({ default: m.TermsPage })));
+const DisclaimerPage = lazy(() => import('./pages/LegalPages').then((m) => ({ default: m.DisclaimerPage })));
+const ContactPage = lazy(() => import('./pages/LegalPages').then((m) => ({ default: m.ContactPage })));
+
+function PageSkeleton() {
+  return (
+    <div className="pt-8 space-y-6 animate-pulse" aria-busy="true" aria-label="Loading page">
+      <div className="h-4 w-40 rounded bg-slate-200" />
+      <div className="h-9 w-2/3 rounded-lg bg-slate-200" />
+      <div className="h-48 w-full rounded-2xl bg-slate-100" />
+    </div>
+  );
+}
 
 function AppShell() {
   const { path } = useRouter();
@@ -36,6 +53,7 @@ function AppShell() {
     if (path === '/about') return <AboutPage />;
     if (path === '/privacy-policy') return <PrivacyPolicyPage />;
     if (path === '/terms') return <TermsPage />;
+    if (path === '/disclaimer') return <DisclaimerPage />;
     if (path === '/contact') return <ContactPage />;
     if (path.startsWith('/category/')) {
       return <CategoryPage slug={path.replace('/category/', '')} />;
@@ -62,16 +80,23 @@ function AppShell() {
   return (
     <div className="min-h-screen flex flex-col bg-slate-50 text-slate-900">
       <SiteHeader onOpenSearch={() => setSearchOpen(true)} />
-      <main className="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6">{renderRoute()}</main>
+      <main className="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6">
+        <Suspense fallback={<PageSkeleton />}>{renderRoute()}</Suspense>
+      </main>
       <SiteFooter />
-      <SearchModal open={searchOpen} onClose={() => setSearchOpen(false)} />
+      {searchOpen && (
+        <Suspense fallback={null}>
+          <SearchModal open={searchOpen} onClose={() => setSearchOpen(false)} />
+        </Suspense>
+      )}
+      <ConsentBanner />
     </div>
   );
 }
 
-export default function App() {
+export default function App({ initialPath }: { initialPath?: string }) {
   return (
-    <RouterProvider>
+    <RouterProvider initialPath={initialPath}>
       <AppShell />
     </RouterProvider>
   );

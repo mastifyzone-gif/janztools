@@ -72,7 +72,7 @@ async function startServer() {
 
       let emailed = false;
       const resendKey = process.env.RESEND_API_KEY;
-      const recipient = process.env.CONTACT_EMAIL || 'mastifyzone@gmail.com';
+      const recipient = process.env.CONTACT_EMAIL || 'contact.janzmedia@gmail.com';
       if (resendKey) {
         try {
           const emailRes = await fetch('https://api.resend.com/emails', {
@@ -134,6 +134,7 @@ async function startServer() {
   } else {
     const distDir = path.resolve(__dirname, 'dist');
     const templatePath = path.resolve(distDir, 'index.html');
+    const notFoundPath = path.resolve(distDir, '404.html');
     const rawHtml = fs.existsSync(templatePath)
       ? fs.readFileSync(templatePath, 'utf-8')
       : '<!doctype html><html><body><div id="root"></div></body></html>';
@@ -141,8 +142,19 @@ async function startServer() {
     app.use(express.static(distDir, { index: false }));
 
     app.get('*', (req, res) => {
+      const cleanPath = (req.path || '/').replace(/\/+$/, '') || '/';
+      if (cleanPath === '/' && fs.existsSync(templatePath)) {
+        return res.status(200).type('html').sendFile(templatePath);
+      }
+      const preRenderedPath = path.resolve(distDir, `${cleanPath.replace(/^\/+/, '')}.html`);
+      if (preRenderedPath.startsWith(distDir) && fs.existsSync(preRenderedPath)) {
+        return res.status(200).type('html').sendFile(preRenderedPath);
+      }
+      if (fs.existsSync(notFoundPath)) {
+        return res.status(404).type('html').sendFile(notFoundPath);
+      }
       const html = injectSeoIntoHtml(rawHtml, req.originalUrl, getBaseUrl(req));
-      res.status(200).set({ 'Content-Type': 'text/html' }).end(html);
+      return res.status(404).set({ 'Content-Type': 'text/html' }).end(html);
     });
   }
 

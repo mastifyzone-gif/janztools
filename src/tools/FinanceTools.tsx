@@ -350,12 +350,16 @@ export function SalaryHourlyCalculator() {
     const hourlyGross = annualGross / totalHours;
     const taxMult = 1 - Math.min(80, Math.max(0, taxRate)) / 100;
 
+    const weeklyGross = annualGross / Math.max(1, weeksPerYear);
+    const semiMonthlyGross = annualGross / 24;
     return {
       annualGross,
       hourlyGross,
-      weeklyGross: annualGross / Math.max(1, weeksPerYear),
+      weeklyGross,
+      weeklyNet: weeklyGross * taxMult,
       biweeklyGross: annualGross / 26,
-      semiMonthlyGross: annualGross / 24,
+      semiMonthlyGross,
+      semiMonthlyNet: semiMonthlyGross * taxMult,
       monthlyGross: annualGross / 12,
       annualNet: annualGross * taxMult,
       biweeklyNet: (annualGross * taxMult) / 26,
@@ -523,9 +527,9 @@ export function SalaryHourlyCalculator() {
           <tbody className="divide-y divide-slate-100 font-mono tabular-nums">
             {[
               { name: 'Hourly', gross: calc.hourlyGross, net: calc.hourlyNet },
-              { name: 'Weekly', gross: calc.weeklyGross, net: calc.weeklyGross * (1 - taxRate / 100) },
+              { name: 'Weekly', gross: calc.weeklyGross, net: calc.weeklyNet },
               { name: 'Bi-Weekly (26 paychecks)', gross: calc.biweeklyGross, net: calc.biweeklyNet },
-              { name: 'Semi-Monthly (24 paychecks)', gross: calc.semiMonthlyGross, net: calc.semiMonthlyGross * (1 - taxRate / 100) },
+              { name: 'Semi-Monthly (24 paychecks)', gross: calc.semiMonthlyGross, net: calc.semiMonthlyNet },
               { name: 'Monthly', gross: calc.monthlyGross, net: calc.monthlyNet },
               { name: 'Annual', gross: calc.annualGross, net: calc.annualNet },
             ].map((row) => (
@@ -553,7 +557,7 @@ export function TipCalculator() {
     const taxAmt = subtotal * (Math.max(0, taxPct) / 100);
     const tipAmt = subtotal * (Math.max(0, tipPct) / 100);
     const grandTotal = subtotal + taxAmt + tipAmt;
-    const count = Math.max(1, people);
+    const count = Math.max(1, Math.round(people || 1));
     return {
       taxAmt,
       tipAmt,
@@ -1025,11 +1029,16 @@ export function AutoLoanCalculator() {
   const [fees, setFees] = useState(450);
   const [termMonths, setTermMonths] = useState(60);
   const [apr, setApr] = useState(6.49);
+  const [tradeInReducesTax, setTradeInReducesTax] = useState(true);
 
   const calc = useMemo(() => {
-    const taxable = Math.max(0, vehiclePrice - tradeIn);
+    const price = Math.max(0, vehiclePrice);
+    const down = Math.max(0, downPayment);
+    const trade = Math.max(0, tradeIn);
+    const feeAmt = Math.max(0, fees);
+    const taxable = tradeInReducesTax ? Math.max(0, price - trade) : price;
     const salesTaxAmt = taxable * (Math.max(0, salesTaxRate) / 100);
-    const loanPrincipal = Math.max(0, vehiclePrice - downPayment - tradeIn + salesTaxAmt + fees);
+    const loanPrincipal = Math.max(0, price - down - trade + salesTaxAmt + feeAmt);
     const r = Math.max(0, apr) / 100 / 12;
     const n = Math.max(1, termMonths);
 
@@ -1045,7 +1054,7 @@ export function AutoLoanCalculator() {
 
     const totalPayments = monthlyPayment * n;
     const totalInterest = Math.max(0, totalPayments - loanPrincipal);
-    const totalOutOfPocket = totalPayments + downPayment + tradeIn;
+    const totalOutOfPocket = totalPayments + down + trade;
 
     return {
       salesTaxAmt,
@@ -1055,7 +1064,7 @@ export function AutoLoanCalculator() {
       totalPayments,
       totalOutOfPocket,
     };
-  }, [vehiclePrice, downPayment, tradeIn, salesTaxRate, fees, termMonths, apr]);
+  }, [vehiclePrice, downPayment, tradeIn, salesTaxRate, fees, termMonths, apr, tradeInReducesTax]);
 
   return (
     <div className="space-y-6">
@@ -1175,6 +1184,16 @@ export function AutoLoanCalculator() {
               ))}
             </div>
           </div>
+
+          <label className="flex items-center gap-2.5 text-xs text-slate-700 cursor-pointer pt-1">
+            <input
+              type="checkbox"
+              checked={tradeInReducesTax}
+              onChange={(e) => setTradeInReducesTax(e.target.checked)}
+              className="w-4 h-4 rounded border-slate-300 text-blue-700 focus:ring-blue-600"
+            />
+            <span>Deduct trade-in from taxable price (uncheck in CA, MI, VA, HI, etc.)</span>
+          </label>
         </div>
 
         <div className="lg:col-span-6 space-y-4">

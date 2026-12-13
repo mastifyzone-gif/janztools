@@ -1,5 +1,6 @@
 import { ArrowRight, ChevronRight } from 'lucide-react';
-import { US_GUIDES, getGuideBySlug } from '../data/guidesData';
+import { US_GUIDES_META } from '../data/guidesIndex';
+import { getGuideBySlug } from '../data/guidesData';
 import { Link } from '../utils/router';
 
 export function GuidesIndexPage() {
@@ -17,12 +18,12 @@ export function GuidesIndexPage() {
           Practical US Money, Math &amp; Utility Guides
         </h1>
         <p className="text-sm sm:text-base text-slate-600 max-w-2xl leading-relaxed">
-          Clear explanations of American mortgage rules, paycheck schedules, state sales taxes, GPA weighting, and time zones—paired directly with our instant calculators.
+          In-depth guides published by Janz Media explaining US mortgage rules, paycheck schedules, 401(k) matches, state sales taxes, PDF privacy, and everyday math—each paired with its matching interactive calculator.
         </p>
       </header>
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-        {US_GUIDES.map((guide) => (
+        {US_GUIDES_META.map((guide) => (
           <Link
             key={guide.slug}
             href={`/guides/${guide.slug}`}
@@ -69,7 +70,13 @@ export function GuideDetailPage({ slug }: { slug: string }) {
     );
   }
 
-  const otherGuides = US_GUIDES.filter((g) => g.slug !== guide.slug).slice(0, 3);
+  const relatedGuides = US_GUIDES_META.filter(
+    (g) => g.slug !== guide.slug && (g.relatedToolSlug === guide.relatedToolSlug || g.categoryLabel === guide.categoryLabel)
+  );
+  const fallbackGuides = US_GUIDES_META.filter(
+    (g) => g.slug !== guide.slug && !relatedGuides.some((rg) => rg.slug === g.slug)
+  );
+  const otherGuides = [...relatedGuides, ...fallbackGuides].slice(0, 3);
 
   return (
     <article className="pt-6 sm:pt-10 max-w-3xl space-y-8">
@@ -90,6 +97,8 @@ export function GuideDetailPage({ slug }: { slug: string }) {
           {guide.title}
         </h1>
         <div className="text-xs text-slate-500">
+          <span>Published by Janz Media</span>
+          <span aria-hidden="true"> · </span>
           <span>{guide.categoryLabel}</span>
           <span aria-hidden="true"> · </span>
           <span>{guide.readTime}</span>
@@ -102,7 +111,7 @@ export function GuideDetailPage({ slug }: { slug: string }) {
       {/* Interactive Calculator Callout */}
       <div className="p-5 rounded-xl border border-blue-200 bg-blue-50/60 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <div className="text-xs font-semibold text-blue-800">Try the Interactive Tool</div>
+          <div className="text-xs font-semibold text-blue-800">Try the Matching Interactive Tool</div>
           <div className="text-sm font-semibold text-slate-900 mt-0.5">{guide.relatedToolName}</div>
         </div>
         <Link
@@ -126,6 +135,15 @@ export function GuideDetailPage({ slug }: { slug: string }) {
             ))}
           </section>
         ))}
+      </div>
+
+      {/* Educational Disclaimer */}
+      <div className="p-4 rounded-xl border border-slate-200 bg-slate-100/70 text-xs text-slate-600 leading-relaxed">
+        <strong>Educational Estimates Notice:</strong> Articles published by Janz Media on ClearKit are provided strictly for general educational and planning reference and do not constitute personalized financial, tax, legal, or medical advice. Read our full{' '}
+        <Link href="/disclaimer" className="text-blue-700 font-semibold hover:underline">
+          Disclaimer
+        </Link>
+        .
       </div>
 
       {/* More Guides */}
