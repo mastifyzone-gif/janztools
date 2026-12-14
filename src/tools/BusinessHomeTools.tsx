@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react';
 import { CopyButton, StatTile, formatUSD } from '../components/ToolControls';
+import { NumericInput } from '../components/NumericInput';
 
 /* -------------------------------------------------------------------------- */
 /* 1. US Weekly Timesheet & Overtime Calculator                               */
@@ -77,7 +78,7 @@ export function UsTimesheetOvertimeCalculator() {
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
         <div>
           <label htmlFor="ts-rate" className="block text-xs font-medium text-slate-600 mb-1.5">Hourly Rate ($/hr)</label>
-          <input id="ts-rate" type="number" min={0} step={0.5} value={hourlyRate} onChange={(e) => setHourlyRate(Number(e.target.value) || 0)} className="w-full px-3.5 py-2.5 text-sm font-mono tabular-nums rounded-lg border border-slate-300" />
+          <NumericInput id="ts-rate" min={0} step={0.5} value={hourlyRate} onChange={(e) => setHourlyRate(Number(e.target.value) || 0)} className="w-full px-3.5 py-2.5 text-sm font-mono tabular-nums rounded-lg border border-slate-300" />
         </div>
         <div>
           <label htmlFor="ts-ot" className="block text-xs font-medium text-slate-600 mb-1.5">Overtime Multiplier</label>
@@ -121,7 +122,7 @@ export function UsTimesheetOvertimeCalculator() {
                   <input type="time" value={d.end} disabled={!d.enabled} onChange={(e) => updateDay(idx, { end: e.target.value })} className="px-2 py-1 rounded border border-slate-300 font-mono" />
                 </td>
                 <td className="py-2 px-3">
-                  <input type="number" min={0} step={5} value={d.breakMin} disabled={!d.enabled} onChange={(e) => updateDay(idx, { breakMin: Math.max(0, Number(e.target.value) || 0) })} className="w-20 px-2 py-1 rounded border border-slate-300 font-mono tabular-nums" />
+                  <NumericInput min={0} step={5} value={d.breakMin} disabled={!d.enabled} onChange={(e) => updateDay(idx, { breakMin: Math.max(0, Number(e.target.value) || 0) })} className="w-20 px-2 py-1 rounded border border-slate-300 font-mono tabular-nums" />
                 </td>
                 <td className="py-2 px-3 text-right font-mono font-semibold text-slate-900 tabular-nums">
                   {summary.perDay[idx].toFixed(2)}h
@@ -195,27 +196,27 @@ export function EcommerceProfitCalculator() {
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
         <div>
           <label htmlFor="ec-sp" className="block text-xs font-medium text-slate-600 mb-1.5">Item Sale Price ($)</label>
-          <input id="ec-sp" type="number" min={0} step={0.5} value={salePrice} onChange={(e) => setSalePrice(Number(e.target.value) || 0)} className="w-full px-3.5 py-2.5 text-sm font-mono tabular-nums rounded-lg border border-slate-300" />
+          <NumericInput id="ec-sp" min={0} step={0.5} value={salePrice} onChange={(e) => setSalePrice(Number(e.target.value) || 0)} className="w-full px-3.5 py-2.5 text-sm font-mono tabular-nums rounded-lg border border-slate-300" />
         </div>
         <div>
           <label htmlFor="ec-sc" className="block text-xs font-medium text-slate-600 mb-1.5">Shipping Charged to Buyer ($)</label>
-          <input id="ec-sc" type="number" min={0} step={0.5} value={shippingCharged} onChange={(e) => setShippingCharged(Number(e.target.value) || 0)} className="w-full px-3.5 py-2.5 text-sm font-mono tabular-nums rounded-lg border border-slate-300" />
+          <NumericInput id="ec-sc" min={0} step={0.5} value={shippingCharged} onChange={(e) => setShippingCharged(Number(e.target.value) || 0)} className="w-full px-3.5 py-2.5 text-sm font-mono tabular-nums rounded-lg border border-slate-300" />
         </div>
         <div>
           <label htmlFor="ec-ic" className="block text-xs font-medium text-slate-600 mb-1.5">Product / FBA Unit Cost ($)</label>
-          <input id="ec-ic" type="number" min={0} step={0.5} value={itemCost} onChange={(e) => setItemCost(Number(e.target.value) || 0)} className="w-full px-3.5 py-2.5 text-sm font-mono tabular-nums rounded-lg border border-slate-300" />
+          <NumericInput id="ec-ic" min={0} step={0.5} value={itemCost} onChange={(e) => setItemCost(Number(e.target.value) || 0)} className="w-full px-3.5 py-2.5 text-sm font-mono tabular-nums rounded-lg border border-slate-300" />
         </div>
         <div>
           <label htmlFor="ec-sh" className="block text-xs font-medium text-slate-600 mb-1.5">Actual Label / Ship Cost ($)</label>
-          <input id="ec-sh" type="number" min={0} step={0.25} value={shippingCost} onChange={(e) => setShippingCost(Number(e.target.value) || 0)} className="w-full px-3.5 py-2.5 text-sm font-mono tabular-nums rounded-lg border border-slate-300" />
+          <NumericInput id="ec-sh" min={0} step={0.25} value={shippingCost} onChange={(e) => setShippingCost(Number(e.target.value) || 0)} className="w-full px-3.5 py-2.5 text-sm font-mono tabular-nums rounded-lg border border-slate-300" />
         </div>
         <div>
           <label htmlFor="ec-fp" className="block text-xs font-medium text-slate-600 mb-1.5">Marketplace + Card Fee (%)</label>
-          <input id="ec-fp" type="number" min={0} max={50} step={0.25} value={feePct} onChange={(e) => setFeePct(Number(e.target.value) || 0)} className="w-full px-3.5 py-2.5 text-sm font-mono tabular-nums rounded-lg border border-slate-300" />
+          <NumericInput id="ec-fp" min={0} max={50} step={0.25} value={feePct} onChange={(e) => setFeePct(Number(e.target.value) || 0)} className="w-full px-3.5 py-2.5 text-sm font-mono tabular-nums rounded-lg border border-slate-300" />
         </div>
         <div>
           <label htmlFor="ec-ad" className="block text-xs font-medium text-slate-600 mb-1.5">Ads / Promo (%)</label>
-          <input id="ec-ad" type="number" min={0} max={50} step={1} value={adPct} onChange={(e) => setAdPct(Number(e.target.value) || 0)} className="w-full px-3.5 py-2.5 text-sm font-mono tabular-nums rounded-lg border border-slate-300" />
+          <NumericInput id="ec-ad" min={0} max={50} step={1} value={adPct} onChange={(e) => setAdPct(Number(e.target.value) || 0)} className="w-full px-3.5 py-2.5 text-sm font-mono tabular-nums rounded-lg border border-slate-300" />
         </div>
       </div>
 
@@ -249,19 +250,19 @@ export function SalaryRaiseBonusCalculator() {
       <div className="grid grid-cols-1 sm:grid-cols-4 gap-4">
         <div>
           <label htmlFor="sr-cur" className="block text-xs font-medium text-slate-600 mb-1.5">Current Annual Salary ($)</label>
-          <input id="sr-cur" type="number" min={0} step={1000} value={currentSalary} onChange={(e) => setCurrentSalary(Number(e.target.value) || 0)} className="w-full px-3.5 py-2.5 text-sm font-mono tabular-nums rounded-lg border border-slate-300" />
+          <NumericInput id="sr-cur" min={0} step={1000} value={currentSalary} onChange={(e) => setCurrentSalary(Number(e.target.value) || 0)} className="w-full px-3.5 py-2.5 text-sm font-mono tabular-nums rounded-lg border border-slate-300" />
         </div>
         <div>
           <label htmlFor="sr-pct" className="block text-xs font-medium text-slate-600 mb-1.5">Raise (%)</label>
-          <input id="sr-pct" type="number" min={0} max={200} step={0.5} value={raisePct} onChange={(e) => setRaisePct(Number(e.target.value) || 0)} className="w-full px-3.5 py-2.5 text-sm font-mono tabular-nums rounded-lg border border-slate-300" />
+          <NumericInput id="sr-pct" min={0} max={200} step={0.5} value={raisePct} onChange={(e) => setRaisePct(Number(e.target.value) || 0)} className="w-full px-3.5 py-2.5 text-sm font-mono tabular-nums rounded-lg border border-slate-300" />
         </div>
         <div>
           <label htmlFor="sr-bon" className="block text-xs font-medium text-slate-600 mb-1.5">Annual Bonus (%)</label>
-          <input id="sr-bon" type="number" min={0} max={100} step={0.5} value={bonusPct} onChange={(e) => setBonusPct(Number(e.target.value) || 0)} className="w-full px-3.5 py-2.5 text-sm font-mono tabular-nums rounded-lg border border-slate-300" />
+          <NumericInput id="sr-bon" min={0} max={100} step={0.5} value={bonusPct} onChange={(e) => setBonusPct(Number(e.target.value) || 0)} className="w-full px-3.5 py-2.5 text-sm font-mono tabular-nums rounded-lg border border-slate-300" />
         </div>
         <div>
           <label htmlFor="sr-inf" className="block text-xs font-medium text-slate-600 mb-1.5">US Inflation (%)</label>
-          <input id="sr-inf" type="number" min={0} max={20} step={0.2} value={inflationPct} onChange={(e) => setInflationPct(Number(e.target.value) || 0)} className="w-full px-3.5 py-2.5 text-sm font-mono tabular-nums rounded-lg border border-slate-300" />
+          <NumericInput id="sr-inf" min={0} max={20} step={0.2} value={inflationPct} onChange={(e) => setInflationPct(Number(e.target.value) || 0)} className="w-full px-3.5 py-2.5 text-sm font-mono tabular-nums rounded-lg border border-slate-300" />
         </div>
       </div>
 
@@ -312,18 +313,18 @@ export function HomePaintFlooringCalculator() {
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
         <div>
           <label htmlFor="hf-l" className="block text-xs font-medium text-slate-600 mb-1.5">Room Length (ft)</label>
-          <input id="hf-l" type="number" min={1} value={lengthFt} onChange={(e) => setLengthFt(Number(e.target.value) || 0)} className="w-full px-3.5 py-2.5 text-sm font-mono tabular-nums rounded-lg border border-slate-300" />
+          <NumericInput id="hf-l" min={1} value={lengthFt} onChange={(e) => setLengthFt(Number(e.target.value) || 0)} className="w-full px-3.5 py-2.5 text-sm font-mono tabular-nums rounded-lg border border-slate-300" />
         </div>
         <div>
           <label htmlFor="hf-w" className="block text-xs font-medium text-slate-600 mb-1.5">Room Width (ft)</label>
-          <input id="hf-w" type="number" min={1} value={widthFt} onChange={(e) => setWidthFt(Number(e.target.value) || 0)} className="w-full px-3.5 py-2.5 text-sm font-mono tabular-nums rounded-lg border border-slate-300" />
+          <NumericInput id="hf-w" min={1} value={widthFt} onChange={(e) => setWidthFt(Number(e.target.value) || 0)} className="w-full px-3.5 py-2.5 text-sm font-mono tabular-nums rounded-lg border border-slate-300" />
         </div>
 
         {mode === 'paint' ? (
           <>
             <div>
               <label htmlFor="hf-h" className="block text-xs font-medium text-slate-600 mb-1.5">Ceiling Height (ft)</label>
-              <input id="hf-h" type="number" min={5} value={heightFt} onChange={(e) => setHeightFt(Number(e.target.value) || 0)} className="w-full px-3.5 py-2.5 text-sm font-mono tabular-nums rounded-lg border border-slate-300" />
+              <NumericInput id="hf-h" min={5} value={heightFt} onChange={(e) => setHeightFt(Number(e.target.value) || 0)} className="w-full px-3.5 py-2.5 text-sm font-mono tabular-nums rounded-lg border border-slate-300" />
             </div>
             <div>
               <label htmlFor="hf-c" className="block text-xs font-medium text-slate-600 mb-1.5">Coats of Paint</label>
@@ -335,22 +336,22 @@ export function HomePaintFlooringCalculator() {
             </div>
             <div>
               <label htmlFor="hf-d" className="block text-xs font-medium text-slate-600 mb-1.5">Standard Doors</label>
-              <input id="hf-d" type="number" min={0} value={doors} onChange={(e) => setDoors(Math.max(0, Number(e.target.value) || 0))} className="w-full px-3.5 py-2.5 text-sm font-mono rounded-lg border border-slate-300" />
+              <NumericInput id="hf-d" min={0} value={doors} onChange={(e) => setDoors(Math.max(0, Number(e.target.value) || 0))} className="w-full px-3.5 py-2.5 text-sm font-mono rounded-lg border border-slate-300" />
             </div>
             <div>
               <label htmlFor="hf-win" className="block text-xs font-medium text-slate-600 mb-1.5">Standard Windows</label>
-              <input id="hf-win" type="number" min={0} value={windows} onChange={(e) => setWindows(Math.max(0, Number(e.target.value) || 0))} className="w-full px-3.5 py-2.5 text-sm font-mono rounded-lg border border-slate-300" />
+              <NumericInput id="hf-win" min={0} value={windows} onChange={(e) => setWindows(Math.max(0, Number(e.target.value) || 0))} className="w-full px-3.5 py-2.5 text-sm font-mono rounded-lg border border-slate-300" />
             </div>
           </>
         ) : (
           <>
             <div>
               <label htmlFor="hf-ws" className="block text-xs font-medium text-slate-600 mb-1.5">Waste Factor (%)</label>
-              <input id="hf-ws" type="number" min={0} max={35} value={wastePct} onChange={(e) => setWastePct(Number(e.target.value) || 0)} className="w-full px-3.5 py-2.5 text-sm font-mono tabular-nums rounded-lg border border-slate-300" />
+              <NumericInput id="hf-ws" min={0} max={35} value={wastePct} onChange={(e) => setWastePct(Number(e.target.value) || 0)} className="w-full px-3.5 py-2.5 text-sm font-mono tabular-nums rounded-lg border border-slate-300" />
             </div>
             <div>
               <label htmlFor="hf-bx" className="block text-xs font-medium text-slate-600 mb-1.5">Sq Ft per Box</label>
-              <input id="hf-bx" type="number" min={1} value={sqFtPerBox} onChange={(e) => setSqFtPerBox(Number(e.target.value) || 1)} className="w-full px-3.5 py-2.5 text-sm font-mono tabular-nums rounded-lg border border-slate-300" />
+              <NumericInput id="hf-bx" min={1} value={sqFtPerBox} onChange={(e) => setSqFtPerBox(Number(e.target.value) || 1)} className="w-full px-3.5 py-2.5 text-sm font-mono tabular-nums rounded-lg border border-slate-300" />
             </div>
           </>
         )}
@@ -440,7 +441,7 @@ export function CookingRecipeScalerTool() {
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
           <div>
             <label htmlFor="ck-amt" className="block text-xs font-medium text-slate-600 mb-1">Amount</label>
-            <input id="ck-amt" type="number" min={0} step={0.25} value={amount} onChange={(e) => setAmount(Number(e.target.value) || 0)} className="w-full px-3.5 py-2 text-sm font-mono rounded-lg border border-slate-300" />
+            <NumericInput id="ck-amt" min={0} step={0.25} value={amount} onChange={(e) => setAmount(Number(e.target.value) || 0)} className="w-full px-3.5 py-2 text-sm font-mono rounded-lg border border-slate-300" />
           </div>
           <div>
             <label htmlFor="ck-un" className="block text-xs font-medium text-slate-600 mb-1">US Unit</label>
@@ -472,9 +473,9 @@ export function CookingRecipeScalerTool() {
           <h3 className="text-sm font-semibold text-slate-900">Recipe Servings Scaler ({scaleFactor.toFixed(2)}×)</h3>
           <div className="flex items-center gap-2 text-xs">
             <label htmlFor="rc-o" className="text-slate-600">From</label>
-            <input id="rc-o" type="number" min={1} value={origServings} onChange={(e) => setOrigServings(Math.max(1, Number(e.target.value) || 1))} className="w-16 px-2 py-1.5 font-mono rounded border border-slate-300" />
+            <NumericInput id="rc-o" min={1} value={origServings} onChange={(e) => setOrigServings(Math.max(1, Number(e.target.value) || 1))} className="w-16 px-2 py-1.5 font-mono rounded border border-slate-300" />
             <span className="text-slate-600">to</span>
-            <input type="number" min={1} value={targetServings} onChange={(e) => setTargetServings(Math.max(1, Number(e.target.value) || 1))} className="w-16 px-2 py-1.5 font-mono rounded border border-slate-300" />
+            <NumericInput min={1} value={targetServings} onChange={(e) => setTargetServings(Math.max(1, Number(e.target.value) || 1))} className="w-16 px-2 py-1.5 font-mono rounded border border-slate-300" />
             <span className="text-slate-600">servings</span>
           </div>
         </div>

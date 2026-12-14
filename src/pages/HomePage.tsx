@@ -5,6 +5,7 @@ import { US_GUIDES_META } from '../data/guidesIndex';
 import { ToolCard } from '../components/ToolCard';
 import { Link } from '../utils/router';
 import { searchTools } from '../utils/smartSearch';
+import { NumericInput } from '../components/NumericInput';
 
 const POPULAR_SLUGS = [
   'mortgage-calculator',
@@ -58,9 +59,8 @@ function HeroQuickPreview() {
               <label htmlFor="hq-sal" className="block text-xs text-slate-400 mb-1.5">
                 Annual Salary (USD · 40 hrs/wk)
               </label>
-              <input
+              <NumericInput
                 id="hq-sal"
-                type="number"
                 min={0}
                 step={2500}
                 value={salary}
@@ -92,9 +92,8 @@ function HeroQuickPreview() {
                 <label htmlFor="hq-price" className="block text-xs text-slate-400 mb-1.5">
                   Pre-Tax Price ($)
                 </label>
-                <input
+                <NumericInput
                   id="hq-price"
-                  type="number"
                   min={0}
                   value={price}
                   onChange={(e) => setPrice(Number(e.target.value) || 0)}
@@ -105,9 +104,8 @@ function HeroQuickPreview() {
                 <label htmlFor="hq-rate" className="block text-xs text-slate-400 mb-1.5">
                   Sales Tax (%)
                 </label>
-                <input
+                <NumericInput
                   id="hq-rate"
-                  type="number"
                   min={0}
                   step={0.25}
                   value={taxRate}
@@ -139,9 +137,8 @@ function HeroQuickPreview() {
               <label htmlFor="hq-bill" className="block text-xs text-slate-400 mb-1.5">
                 Restaurant Bill ($)
               </label>
-              <input
+              <NumericInput
                 id="hq-bill"
-                type="number"
                 min={0}
                 value={bill}
                 onChange={(e) => setBill(Number(e.target.value) || 0)}

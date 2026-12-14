@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react';
 import { CopyButton, ResetButton, StatTile, formatUSD } from '../components/ToolControls';
+import { NumericInput } from '../components/NumericInput';
 
 export function MortgageCalculator() {
   const [homePrice, setHomePrice] = useState(425000);
@@ -91,9 +92,8 @@ export function MortgageCalculator() {
               <label htmlFor="mc-price">Home Price (USD)</label>
               <span className="font-mono tabular-nums text-slate-500">{formatUSD(homePrice, 0)}</span>
             </div>
-            <input
+            <NumericInput
               id="mc-price"
-              type="number"
               min={10000}
               step={5000}
               value={homePrice}
@@ -107,9 +107,8 @@ export function MortgageCalculator() {
               <label htmlFor="mc-down" className="block text-xs font-medium text-slate-700 mb-1.5">
                 Down Payment (%)
               </label>
-              <input
+              <NumericInput
                 id="mc-down"
-                type="number"
                 min={0}
                 max={95}
                 step={1}
@@ -125,9 +124,8 @@ export function MortgageCalculator() {
               <label htmlFor="mc-rate" className="block text-xs font-medium text-slate-700 mb-1.5">
                 Interest Rate (%)
               </label>
-              <input
+              <NumericInput
                 id="mc-rate"
-                type="number"
                 min={0}
                 max={20}
                 step={0.05}
@@ -163,9 +161,8 @@ export function MortgageCalculator() {
               <label htmlFor="mc-tax" className="block text-xs font-medium text-slate-700 mb-1.5">
                 Property Tax / yr
               </label>
-              <input
+              <NumericInput
                 id="mc-tax"
-                type="number"
                 min={0}
                 step={100}
                 value={propertyTaxAnnual}
@@ -177,9 +174,8 @@ export function MortgageCalculator() {
               <label htmlFor="mc-ins" className="block text-xs font-medium text-slate-700 mb-1.5">
                 Insurance / yr
               </label>
-              <input
+              <NumericInput
                 id="mc-ins"
-                type="number"
                 min={0}
                 step={50}
                 value={insuranceAnnual}
@@ -191,9 +187,8 @@ export function MortgageCalculator() {
               <label htmlFor="mc-hoa" className="block text-xs font-medium text-slate-700 mb-1.5">
                 HOA / month
               </label>
-              <input
+              <NumericInput
                 id="mc-hoa"
-                type="number"
                 min={0}
                 step={25}
                 value={hoaMonthly}
@@ -421,9 +416,8 @@ export function SalaryHourlyCalculator() {
           <label htmlFor="sal-amt" className="block text-xs font-medium text-slate-700 mb-1.5">
             {mode === 'salary' ? 'Annual Salary (USD)' : 'Hourly Rate (USD)'}
           </label>
-          <input
+          <NumericInput
             id="sal-amt"
-            type="number"
             min={0}
             step={mode === 'salary' ? 1000 : 0.5}
             value={amount}
@@ -435,9 +429,8 @@ export function SalaryHourlyCalculator() {
           <label htmlFor="sal-hrs" className="block text-xs font-medium text-slate-700 mb-1.5">
             Hours per Week
           </label>
-          <input
+          <NumericInput
             id="sal-hrs"
-            type="number"
             min={1}
             max={120}
             value={hoursPerWeek}
@@ -449,9 +442,8 @@ export function SalaryHourlyCalculator() {
           <label htmlFor="sal-wks" className="block text-xs font-medium text-slate-700 mb-1.5">
             Paid Weeks per Year
           </label>
-          <input
+          <NumericInput
             id="sal-wks"
-            type="number"
             min={1}
             max={52}
             value={weeksPerYear}
@@ -463,9 +455,8 @@ export function SalaryHourlyCalculator() {
           <label htmlFor="sal-tax" className="block text-xs font-medium text-slate-700 mb-1.5">
             Est. Tax Withholding (%)
           </label>
-          <input
+          <NumericInput
             id="sal-tax"
-            type="number"
             min={0}
             max={65}
             value={taxRate}
@@ -575,9 +566,8 @@ export function TipCalculator() {
             <label htmlFor="tip-bill" className="block text-xs font-medium text-slate-700 mb-1.5">
               Bill Subtotal (USD)
             </label>
-            <input
+            <NumericInput
               id="tip-bill"
-              type="number"
               min={0}
               step={0.5}
               value={bill}
@@ -623,9 +613,8 @@ export function TipCalculator() {
               <label htmlFor="tip-people" className="block text-xs font-medium text-slate-700 mb-1.5">
                 Split Between (People)
               </label>
-              <input
+              <NumericInput
                 id="tip-people"
-                type="number"
                 min={1}
                 max={50}
                 value={people}
@@ -637,9 +626,8 @@ export function TipCalculator() {
               <label htmlFor="tip-tax" className="block text-xs font-medium text-slate-700 mb-1.5">
                 Sales Tax (%) Optional
               </label>
-              <input
+              <NumericInput
                 id="tip-tax"
-                type="number"
                 min={0}
                 max={20}
                 step={0.25}
@@ -774,9 +762,8 @@ export function CompoundInterestCalculator() {
           <label htmlFor="ci-prin" className="block text-xs font-medium text-slate-700 mb-1.5">
             Initial Deposit ($)
           </label>
-          <input
+          <NumericInput
             id="ci-prin"
-            type="number"
             min={0}
             step={500}
             value={principal}
@@ -788,9 +775,8 @@ export function CompoundInterestCalculator() {
           <label htmlFor="ci-pmt" className="block text-xs font-medium text-slate-700 mb-1.5">
             Monthly Addition ($)
           </label>
-          <input
+          <NumericInput
             id="ci-pmt"
-            type="number"
             min={0}
             step={50}
             value={monthlyContrib}
@@ -802,9 +788,8 @@ export function CompoundInterestCalculator() {
           <label htmlFor="ci-rate" className="block text-xs font-medium text-slate-700 mb-1.5">
             Annual Return (%)
           </label>
-          <input
+          <NumericInput
             id="ci-rate"
-            type="number"
             min={0}
             max={40}
             step={0.25}
@@ -817,9 +802,8 @@ export function CompoundInterestCalculator() {
           <label htmlFor="ci-yrs" className="block text-xs font-medium text-slate-700 mb-1.5">
             Years to Grow
           </label>
-          <input
+          <NumericInput
             id="ci-yrs"
-            type="number"
             min={1}
             max={60}
             value={years}
@@ -935,17 +919,15 @@ export function PercentageCalculator() {
       <div className="p-4 sm:p-5 rounded-xl border border-slate-200 bg-white flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div className="flex flex-wrap items-center gap-2 text-sm text-slate-700">
           <span>What is</span>
-          <input
+          <NumericInput
             aria-label="Percentage value"
-            type="number"
             value={p1}
             onChange={(e) => setP1(Number(e.target.value) || 0)}
             className="w-24 px-3 py-2 text-sm font-mono tabular-nums rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-600"
           />
           <span>% of</span>
-          <input
+          <NumericInput
             aria-label="Base number"
-            type="number"
             value={v1}
             onChange={(e) => setV1(Number(e.target.value) || 0)}
             className="w-28 px-3 py-2 text-sm font-mono tabular-nums rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-600"
@@ -962,17 +944,15 @@ export function PercentageCalculator() {
 
       <div className="p-4 sm:p-5 rounded-xl border border-slate-200 bg-white flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div className="flex flex-wrap items-center gap-2 text-sm text-slate-700">
-          <input
+          <NumericInput
             aria-label="Part value"
-            type="number"
             value={x2}
             onChange={(e) => setX2(Number(e.target.value) || 0)}
             className="w-24 px-3 py-2 text-sm font-mono tabular-nums rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-600"
           />
           <span>is what % of</span>
-          <input
+          <NumericInput
             aria-label="Whole value"
-            type="number"
             value={y2}
             onChange={(e) => setY2(Number(e.target.value) || 0)}
             className="w-28 px-3 py-2 text-sm font-mono tabular-nums rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-600"
@@ -990,17 +970,15 @@ export function PercentageCalculator() {
       <div className="p-4 sm:p-5 rounded-xl border border-slate-200 bg-white flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div className="flex flex-wrap items-center gap-2 text-sm text-slate-700">
           <span>% change from</span>
-          <input
+          <NumericInput
             aria-label="Initial value"
-            type="number"
             value={from3}
             onChange={(e) => setFrom3(Number(e.target.value) || 0)}
             className="w-24 px-3 py-2 text-sm font-mono tabular-nums rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-600"
           />
           <span>to</span>
-          <input
+          <NumericInput
             aria-label="Final value"
-            type="number"
             value={to3}
             onChange={(e) => setTo3(Number(e.target.value) || 0)}
             className="w-28 px-3 py-2 text-sm font-mono tabular-nums rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-600"
@@ -1075,9 +1053,8 @@ export function AutoLoanCalculator() {
               <label htmlFor="al-price" className="block text-xs font-medium text-slate-700 mb-1.5">
                 Vehicle Price ($)
               </label>
-              <input
+              <NumericInput
                 id="al-price"
-                type="number"
                 min={0}
                 step={500}
                 value={vehiclePrice}
@@ -1089,9 +1066,8 @@ export function AutoLoanCalculator() {
               <label htmlFor="al-apr" className="block text-xs font-medium text-slate-700 mb-1.5">
                 Interest Rate (APR %)
               </label>
-              <input
+              <NumericInput
                 id="al-apr"
-                type="number"
                 min={0}
                 max={35}
                 step={0.1}
@@ -1107,9 +1083,8 @@ export function AutoLoanCalculator() {
               <label htmlFor="al-down" className="block text-xs font-medium text-slate-700 mb-1.5">
                 Down Payment ($)
               </label>
-              <input
+              <NumericInput
                 id="al-down"
-                type="number"
                 min={0}
                 step={500}
                 value={downPayment}
@@ -1121,9 +1096,8 @@ export function AutoLoanCalculator() {
               <label htmlFor="al-trade" className="block text-xs font-medium text-slate-700 mb-1.5">
                 Trade-In Value ($)
               </label>
-              <input
+              <NumericInput
                 id="al-trade"
-                type="number"
                 min={0}
                 step={500}
                 value={tradeIn}
@@ -1138,9 +1112,8 @@ export function AutoLoanCalculator() {
               <label htmlFor="al-tax" className="block text-xs font-medium text-slate-700 mb-1.5">
                 Sales Tax (%)
               </label>
-              <input
+              <NumericInput
                 id="al-tax"
-                type="number"
                 min={0}
                 max={15}
                 step={0.25}
@@ -1153,9 +1126,8 @@ export function AutoLoanCalculator() {
               <label htmlFor="al-fees" className="block text-xs font-medium text-slate-700 mb-1.5">
                 Title &amp; Reg Fees ($)
               </label>
-              <input
+              <NumericInput
                 id="al-fees"
-                type="number"
                 min={0}
                 step={50}
                 value={fees}
@@ -1317,9 +1289,8 @@ export function SalesTaxCalculator() {
           <label htmlFor="st-amt" className="block text-xs font-medium text-slate-700 mb-1.5">
             {mode === 'forward' ? 'Pre-Tax Item Price (USD)' : 'Final Receipt Total (USD)'}
           </label>
-          <input
+          <NumericInput
             id="st-amt"
-            type="number"
             min={0}
             step={1}
             value={amount}
@@ -1331,9 +1302,8 @@ export function SalesTaxCalculator() {
           <label htmlFor="st-rate" className="block text-xs font-medium text-slate-700 mb-1.5">
             Combined State + Local Tax Rate (%)
           </label>
-          <input
+          <NumericInput
             id="st-rate"
-            type="number"
             min={0}
             max={25}
             step={0.125}

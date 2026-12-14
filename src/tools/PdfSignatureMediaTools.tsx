@@ -13,6 +13,7 @@ import {
   Volume2,
 } from 'lucide-react';
 import { StatTile } from '../components/ToolControls';
+import { NumericInput } from '../components/NumericInput';
 
 function downloadBytes(bytes: Uint8Array, filename: string, mime = 'application/pdf') {
   const copy = new Uint8Array(bytes.length);
@@ -182,7 +183,7 @@ export function PdfPageNumbersWatermarkTool() {
           </div>
           <div>
             <label htmlFor="pn-start" className="block text-xs text-slate-600 mb-1">Starting Number</label>
-            <input id="pn-start" type="number" min={1} value={startNum} onChange={(e) => setStartNum(Math.max(1, Number(e.target.value) || 1))} className="w-28 px-3 py-2 text-xs font-mono rounded-lg border border-slate-300 bg-white" />
+            <NumericInput id="pn-start" min={1} value={startNum} onChange={(e) => setStartNum(Math.max(1, Number(e.target.value) || 1))} className="w-28 px-3 py-2 text-xs font-mono rounded-lg border border-slate-300 bg-white" />
           </div>
         </div>
 

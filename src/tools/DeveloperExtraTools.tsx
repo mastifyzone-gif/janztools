@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react';
 import { CopyButton, StatTile } from '../components/ToolControls';
+import { NumericInput } from '../components/NumericInput';
 
 export function RegexTesterTool() {
   const [pattern, setPattern] = useState('\\b\\d{3}-\\d{3}-\\d{4}\\b');
@@ -111,7 +112,7 @@ export function UnixTimestampConverter() {
       <div className="flex flex-wrap items-end gap-3">
         <div className="flex-1 min-w-[200px]">
           <label htmlFor="ut-e" className="block text-xs font-medium text-slate-600 mb-1.5">Unix Timestamp (Seconds or Milliseconds)</label>
-          <input id="ut-e" type="number" value={epoch} onChange={(e) => setEpoch(Number(e.target.value) || 0)} className="w-full px-3.5 py-2.5 text-sm font-mono rounded-lg border border-slate-300" />
+          <NumericInput id="ut-e" value={epoch} onChange={(e) => setEpoch(Number(e.target.value) || 0)} className="w-full px-3.5 py-2.5 text-sm font-mono rounded-lg border border-slate-300" />
         </div>
         <button type="button" onClick={() => setEpoch(Math.floor(Date.now() / 1000))} className="px-4 py-2.5 text-xs font-semibold rounded-lg bg-blue-700 text-white hover:bg-blue-800">
           Use Current Time
@@ -228,7 +229,7 @@ export function SubnetCidrCalculator() {
         </div>
         <div>
           <label htmlFor="sc-c" className="block text-xs font-medium text-slate-600 mb-1.5">CIDR Prefix (/0 to /32)</label>
-          <input id="sc-c" type="number" min={0} max={32} value={cidr} onChange={(e) => setCidr(Math.min(32, Math.max(0, Number(e.target.value) || 0)))} className="w-full px-3.5 py-2.5 text-sm font-mono rounded-lg border border-slate-300" />
+          <NumericInput id="sc-c" min={0} max={32} value={cidr} onChange={(e) => setCidr(Math.min(32, Math.max(0, Number(e.target.value) || 0)))} className="w-full px-3.5 py-2.5 text-sm font-mono rounded-lg border border-slate-300" />
         </div>
       </div>
 

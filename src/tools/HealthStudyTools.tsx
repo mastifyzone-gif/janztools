@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { CopyButton, StatTile } from '../components/ToolControls';
+import { NumericInput } from '../components/NumericInput';
 
 export function CalorieTdeeCalculator() {
   const [sex, setSex] = useState<'male' | 'female'>('male');
@@ -33,15 +34,15 @@ export function CalorieTdeeCalculator() {
         </div>
         <div>
           <label htmlFor="ct-a" className="block text-xs font-medium text-slate-600 mb-1">Age</label>
-          <input id="ct-a" type="number" min={12} max={100} value={age} onChange={(e) => setAge(Number(e.target.value) || 25)} className="w-full px-3 py-2 text-sm font-mono rounded-lg border border-slate-300" />
+          <NumericInput id="ct-a" min={12} max={100} value={age} onChange={(e) => setAge(Number(e.target.value) || 25)} className="w-full px-3 py-2 text-sm font-mono rounded-lg border border-slate-300" />
         </div>
         <div>
           <label htmlFor="ct-w" className="block text-xs font-medium text-slate-600 mb-1">Weight (lbs)</label>
-          <input id="ct-w" type="number" min={40} value={weightLbs} onChange={(e) => setWeightLbs(Number(e.target.value) || 150)} className="w-full px-3 py-2 text-sm font-mono rounded-lg border border-slate-300" />
+          <NumericInput id="ct-w" min={40} value={weightLbs} onChange={(e) => setWeightLbs(Number(e.target.value) || 150)} className="w-full px-3 py-2 text-sm font-mono rounded-lg border border-slate-300" />
         </div>
         <div>
           <label htmlFor="ct-h" className="block text-xs font-medium text-slate-600 mb-1">Height (inches)</label>
-          <input id="ct-h" type="number" min={36} value={heightIn} onChange={(e) => setHeightIn(Number(e.target.value) || 65)} className="w-full px-3 py-2 text-sm font-mono rounded-lg border border-slate-300" />
+          <NumericInput id="ct-h" min={36} value={heightIn} onChange={(e) => setHeightIn(Number(e.target.value) || 65)} className="w-full px-3 py-2 text-sm font-mono rounded-lg border border-slate-300" />
         </div>
         <div>
           <label htmlFor="ct-act" className="block text-xs font-medium text-slate-600 mb-1">Activity</label>
@@ -84,7 +85,7 @@ export function MacroCalculator() {
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <div>
           <label htmlFor="mc-cal" className="block text-xs font-medium text-slate-600 mb-1.5">Daily Calorie Target</label>
-          <input id="mc-cal" type="number" min={800} step={50} value={calories} onChange={(e) => setCalories(Number(e.target.value) || 1800)} className="w-full px-3.5 py-2.5 text-sm font-mono rounded-lg border border-slate-300" />
+          <NumericInput id="mc-cal" min={800} step={50} value={calories} onChange={(e) => setCalories(Number(e.target.value) || 1800)} className="w-full px-3.5 py-2.5 text-sm font-mono rounded-lg border border-slate-300" />
         </div>
         <div>
           <label htmlFor="mc-pr" className="block text-xs font-medium text-slate-600 mb-1.5">Macro Split Preset</label>
@@ -137,24 +138,24 @@ export function BodyFatCalculator() {
         </div>
         <div>
           <label htmlFor="bf-w" className="block text-xs font-medium text-slate-600 mb-1">Weight (lbs)</label>
-          <input id="bf-w" type="number" min={50} value={weightLbs} onChange={(e) => setWeightLbs(Number(e.target.value) || 150)} className="w-full px-3 py-2 text-sm font-mono rounded-lg border border-slate-300" />
+          <NumericInput id="bf-w" min={50} value={weightLbs} onChange={(e) => setWeightLbs(Number(e.target.value) || 150)} className="w-full px-3 py-2 text-sm font-mono rounded-lg border border-slate-300" />
         </div>
         <div>
           <label htmlFor="bf-h" className="block text-xs font-medium text-slate-600 mb-1">Height (in)</label>
-          <input id="bf-h" type="number" min={36} value={heightIn} onChange={(e) => setHeightIn(Number(e.target.value) || 68)} className="w-full px-3 py-2 text-sm font-mono rounded-lg border border-slate-300" />
+          <NumericInput id="bf-h" min={36} value={heightIn} onChange={(e) => setHeightIn(Number(e.target.value) || 68)} className="w-full px-3 py-2 text-sm font-mono rounded-lg border border-slate-300" />
         </div>
         <div>
           <label htmlFor="bf-wa" className="block text-xs font-medium text-slate-600 mb-1">Waist (in)</label>
-          <input id="bf-wa" type="number" min={15} step={0.5} value={waistIn} onChange={(e) => setWaistIn(Number(e.target.value) || 32)} className="w-full px-3 py-2 text-sm font-mono rounded-lg border border-slate-300" />
+          <NumericInput id="bf-wa" min={15} step={0.5} value={waistIn} onChange={(e) => setWaistIn(Number(e.target.value) || 32)} className="w-full px-3 py-2 text-sm font-mono rounded-lg border border-slate-300" />
         </div>
         <div>
           <label htmlFor="bf-ne" className="block text-xs font-medium text-slate-600 mb-1">Neck (in)</label>
-          <input id="bf-ne" type="number" min={8} step={0.5} value={neckIn} onChange={(e) => setNeckIn(Number(e.target.value) || 15)} className="w-full px-3 py-2 text-sm font-mono rounded-lg border border-slate-300" />
+          <NumericInput id="bf-ne" min={8} step={0.5} value={neckIn} onChange={(e) => setNeckIn(Number(e.target.value) || 15)} className="w-full px-3 py-2 text-sm font-mono rounded-lg border border-slate-300" />
         </div>
         {sex === 'female' && (
           <div>
             <label htmlFor="bf-hi" className="block text-xs font-medium text-slate-600 mb-1">Hips (in)</label>
-            <input id="bf-hi" type="number" min={20} step={0.5} value={hipIn} onChange={(e) => setHipIn(Number(e.target.value) || 38)} className="w-full px-3 py-2 text-sm font-mono rounded-lg border border-slate-300" />
+            <NumericInput id="bf-hi" min={20} step={0.5} value={hipIn} onChange={(e) => setHipIn(Number(e.target.value) || 38)} className="w-full px-3 py-2 text-sm font-mono rounded-lg border border-slate-300" />
           </div>
         )}
       </div>
@@ -195,7 +196,7 @@ export function PregnancyDueDateCalculator() {
         </div>
         <div>
           <label htmlFor="pd-cyc" className="block text-xs font-medium text-slate-600 mb-1.5">Average Cycle Length (Days)</label>
-          <input id="pd-cyc" type="number" min={20} max={45} value={cycleDays} onChange={(e) => setCycleDays(Number(e.target.value) || 28)} className="w-full px-3.5 py-2.5 text-sm font-mono rounded-lg border border-slate-300" />
+          <NumericInput id="pd-cyc" min={20} max={45} value={cycleDays} onChange={(e) => setCycleDays(Number(e.target.value) || 28)} className="w-full px-3.5 py-2.5 text-sm font-mono rounded-lg border border-slate-300" />
         </div>
       </div>
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
@@ -258,11 +259,11 @@ export function WaterIntakeCalculator() {
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <div>
           <label htmlFor="wi-w" className="block text-xs font-medium text-slate-600 mb-1.5">Body Weight (lbs)</label>
-          <input id="wi-w" type="number" min={40} value={weightLbs} onChange={(e) => setWeightLbs(Number(e.target.value) || 140)} className="w-full px-3.5 py-2.5 text-sm font-mono rounded-lg border border-slate-300" />
+          <NumericInput id="wi-w" min={40} value={weightLbs} onChange={(e) => setWeightLbs(Number(e.target.value) || 140)} className="w-full px-3.5 py-2.5 text-sm font-mono rounded-lg border border-slate-300" />
         </div>
         <div>
           <label htmlFor="wi-ex" className="block text-xs font-medium text-slate-600 mb-1.5">Daily Workout (Minutes)</label>
-          <input id="wi-ex" type="number" min={0} step={15} value={exerciseMins} onChange={(e) => setExerciseMins(Number(e.target.value) || 0)} className="w-full px-3.5 py-2.5 text-sm font-mono rounded-lg border border-slate-300" />
+          <NumericInput id="wi-ex" min={0} step={15} value={exerciseMins} onChange={(e) => setExerciseMins(Number(e.target.value) || 0)} className="w-full px-3.5 py-2.5 text-sm font-mono rounded-lg border border-slate-300" />
         </div>
       </div>
 
@@ -328,15 +329,15 @@ export function FinalGradeCalculator() {
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
         <div>
           <label htmlFor="fg-c" className="block text-xs font-medium text-slate-600 mb-1.5">Current Course Grade (%)</label>
-          <input id="fg-c" type="number" min={0} max={120} value={current} onChange={(e) => setCurrent(Number(e.target.value) || 0)} className="w-full px-3.5 py-2.5 text-sm font-mono rounded-lg border border-slate-300" />
+          <NumericInput id="fg-c" min={0} max={120} value={current} onChange={(e) => setCurrent(Number(e.target.value) || 0)} className="w-full px-3.5 py-2.5 text-sm font-mono rounded-lg border border-slate-300" />
         </div>
         <div>
           <label htmlFor="fg-t" className="block text-xs font-medium text-slate-600 mb-1.5">Desired Course Grade (%)</label>
-          <input id="fg-t" type="number" min={0} max={120} value={target} onChange={(e) => setTarget(Number(e.target.value) || 0)} className="w-full px-3.5 py-2.5 text-sm font-mono rounded-lg border border-slate-300" />
+          <NumericInput id="fg-t" min={0} max={120} value={target} onChange={(e) => setTarget(Number(e.target.value) || 0)} className="w-full px-3.5 py-2.5 text-sm font-mono rounded-lg border border-slate-300" />
         </div>
         <div>
           <label htmlFor="fg-w" className="block text-xs font-medium text-slate-600 mb-1.5">Final Exam Weight (%)</label>
-          <input id="fg-w" type="number" min={1} max={99} value={finalWeight} onChange={(e) => setFinalWeight(Number(e.target.value) || 20)} className="w-full px-3.5 py-2.5 text-sm font-mono rounded-lg border border-slate-300" />
+          <NumericInput id="fg-w" min={1} max={99} value={finalWeight} onChange={(e) => setFinalWeight(Number(e.target.value) || 20)} className="w-full px-3.5 py-2.5 text-sm font-mono rounded-lg border border-slate-300" />
         </div>
       </div>
 

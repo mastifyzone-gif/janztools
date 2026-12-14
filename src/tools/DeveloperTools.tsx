@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { RefreshCw } from 'lucide-react';
 import { CopyButton, StatTile } from '../components/ToolControls';
+import { NumericInput } from '../components/NumericInput';
 
 const WORDS = [
   'amber', 'anchor', 'atlas', 'beacon', 'bison', 'canyon', 'cedar', 'cinder', 'cobalt', 'compass',
@@ -481,9 +482,8 @@ export function UuidHashGenerator() {
                 <label htmlFor="uuid-cnt" className="text-xs font-medium text-slate-700">
                   Quantity
                 </label>
-                <input
+                <NumericInput
                   id="uuid-cnt"
-                  type="number"
                   min={1}
                   max={100}
                   value={count}

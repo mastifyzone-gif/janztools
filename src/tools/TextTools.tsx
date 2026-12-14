@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react';
 import { CopyButton, ResetButton, StatTile } from '../components/ToolControls';
+import { NumericInput } from '../components/NumericInput';
 
 export function WordCounter() {
   const [text, setText] = useState(
@@ -479,9 +480,8 @@ export function LoremIpsumGenerator() {
             <label htmlFor="lorem-cnt" className="text-xs font-medium text-slate-700">
               Count
             </label>
-            <input
+            <NumericInput
               id="lorem-cnt"
-              type="number"
               min={1}
               max={50}
               value={count}

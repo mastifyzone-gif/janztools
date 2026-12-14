@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import QRCode from 'qrcode';
 import { Download, Plus, Trash2, Upload } from 'lucide-react';
 import { CopyButton, ResetButton, StatTile } from '../components/ToolControls';
+import { NumericInput } from '../components/NumericInput';
 
 export function BmiCalculator() {
   const [unitSystem, setUnitSystem] = useState<'us' | 'metric'>('us');
@@ -81,9 +82,8 @@ export function BmiCalculator() {
             <label htmlFor="bmi-ft" className="block text-xs font-medium text-slate-700 mb-1.5">
               Height (Feet)
             </label>
-            <input
+            <NumericInput
               id="bmi-ft"
-              type="number"
               min={2}
               max={8}
               value={feet}
@@ -95,9 +95,8 @@ export function BmiCalculator() {
             <label htmlFor="bmi-in" className="block text-xs font-medium text-slate-700 mb-1.5">
               Height (Inches)
             </label>
-            <input
+            <NumericInput
               id="bmi-in"
-              type="number"
               min={0}
               max={11}
               value={inches}
@@ -109,9 +108,8 @@ export function BmiCalculator() {
             <label htmlFor="bmi-lbs" className="block text-xs font-medium text-slate-700 mb-1.5">
               Weight (Pounds)
             </label>
-            <input
+            <NumericInput
               id="bmi-lbs"
-              type="number"
               min={40}
               max={700}
               value={pounds}
@@ -126,9 +124,8 @@ export function BmiCalculator() {
             <label htmlFor="bmi-cm" className="block text-xs font-medium text-slate-700 mb-1.5">
               Height (cm)
             </label>
-            <input
+            <NumericInput
               id="bmi-cm"
-              type="number"
               min={80}
               max={250}
               value={cm}
@@ -140,9 +137,8 @@ export function BmiCalculator() {
             <label htmlFor="bmi-kg" className="block text-xs font-medium text-slate-700 mb-1.5">
               Weight (kg)
             </label>
-            <input
+            <NumericInput
               id="bmi-kg"
-              type="number"
               min={20}
               max={300}
               value={kg}
@@ -566,9 +562,8 @@ export function ImageCompressor() {
           <label htmlFor="ic-w" className="block text-xs font-medium text-slate-700 mb-1.5">
             Max Width (px)
           </label>
-          <input
+          <NumericInput
             id="ic-w"
-            type="number"
             min={200}
             max={6000}
             step={100}
@@ -778,9 +773,8 @@ export function GpaCalculator() {
                 </select>
               </div>
               <div className="col-span-5 sm:col-span-3">
-                <input
+                <NumericInput
                   aria-label="Credit hours"
-                  type="number"
                   min={0.5}
                   max={12}
                   step={0.5}
@@ -816,9 +810,8 @@ export function GpaCalculator() {
           <label htmlFor="gpa-prior" className="block text-xs font-medium text-slate-700 mb-1.5">
             Prior Cumulative GPA (Optional)
           </label>
-          <input
+          <NumericInput
             id="gpa-prior"
-            type="number"
             min={0}
             max={4}
             step={0.01}
@@ -832,9 +825,8 @@ export function GpaCalculator() {
           <label htmlFor="gpa-pcred" className="block text-xs font-medium text-slate-700 mb-1.5">
             Prior Completed Credits (Optional)
           </label>
-          <input
+          <NumericInput
             id="gpa-pcred"
-            type="number"
             min={0}
             max={300}
             placeholder="e.g., 45"

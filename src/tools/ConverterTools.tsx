@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { ArrowLeftRight } from 'lucide-react';
 import { CopyButton, StatTile } from '../components/ToolControls';
+import { NumericInput } from '../components/NumericInput';
 
 type CategoryKey = 'length' | 'weight' | 'temperature' | 'volume' | 'speed' | 'area';
 
@@ -123,9 +124,8 @@ export function UnitConverter() {
           <label htmlFor="uc-from-val" className="block text-xs font-medium text-slate-700">
             From
           </label>
-          <input
+          <NumericInput
             id="uc-from-val"
-            type="number"
             value={value}
             onChange={(e) => setValue(Number(e.target.value) || 0)}
             className="w-full px-3.5 py-2.5 text-base font-mono tabular-nums rounded-lg border border-slate-300 bg-white focus:outline-none focus:ring-2 focus:ring-blue-600"
@@ -420,9 +420,8 @@ export function TimeZoneConverter() {
             <label htmlFor="tz-hr" className="block text-xs font-medium text-slate-700 mb-1">
               Hour (24h)
             </label>
-            <input
+            <NumericInput
               id="tz-hr"
-              type="number"
               min={0}
               max={23}
               value={customHour}
@@ -434,9 +433,8 @@ export function TimeZoneConverter() {
             <label htmlFor="tz-min" className="block text-xs font-medium text-slate-700 mb-1">
               Minute
             </label>
-            <input
+            <NumericInput
               id="tz-min"
-              type="number"
               min={0}
               max={59}
               step={15}
@@ -637,9 +635,8 @@ export function DateDifferenceCalculator() {
               <label htmlFor="dd-off" className="block text-xs font-medium text-slate-700 mb-1.5">
                 Number of Days
               </label>
-              <input
+              <NumericInput
                 id="dd-off"
-                type="number"
                 min={0}
                 max={36500}
                 value={offsetDays}

@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react';
 import { ResetButton, StatTile, formatUSD } from '../components/ToolControls';
+import { NumericInput } from '../components/NumericInput';
 
 export function Retirement401kCalculator() {
   const [age, setAge] = useState(30);
@@ -48,27 +49,27 @@ export function Retirement401kCalculator() {
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
         <div>
           <label htmlFor="r-age" className="block text-xs font-medium text-slate-600 mb-1.5">Current Age</label>
-          <input id="r-age" type="number" min={18} max={75} value={age} onChange={(e) => setAge(Number(e.target.value) || 18)} className="w-full px-3.5 py-2.5 text-sm font-mono tabular-nums rounded-lg border border-slate-300" />
+          <NumericInput id="r-age" min={18} max={75} value={age} onChange={(e) => setAge(Number(e.target.value) || 18)} className="w-full px-3.5 py-2.5 text-sm font-mono tabular-nums rounded-lg border border-slate-300" />
         </div>
         <div>
           <label htmlFor="r-ret" className="block text-xs font-medium text-slate-600 mb-1.5">Retirement Age</label>
-          <input id="r-ret" type="number" min={40} max={85} value={retireAge} onChange={(e) => setRetireAge(Number(e.target.value) || 65)} className="w-full px-3.5 py-2.5 text-sm font-mono tabular-nums rounded-lg border border-slate-300" />
+          <NumericInput id="r-ret" min={40} max={85} value={retireAge} onChange={(e) => setRetireAge(Number(e.target.value) || 65)} className="w-full px-3.5 py-2.5 text-sm font-mono tabular-nums rounded-lg border border-slate-300" />
         </div>
         <div>
           <label htmlFor="r-sal" className="block text-xs font-medium text-slate-600 mb-1.5">Annual Salary ($)</label>
-          <input id="r-sal" type="number" min={0} step={2500} value={salary} onChange={(e) => setSalary(Number(e.target.value) || 0)} className="w-full px-3.5 py-2.5 text-sm font-mono tabular-nums rounded-lg border border-slate-300" />
+          <NumericInput id="r-sal" min={0} step={2500} value={salary} onChange={(e) => setSalary(Number(e.target.value) || 0)} className="w-full px-3.5 py-2.5 text-sm font-mono tabular-nums rounded-lg border border-slate-300" />
         </div>
         <div>
           <label htmlFor="r-con" className="block text-xs font-medium text-slate-600 mb-1.5">Your Contribution (%)</label>
-          <input id="r-con" type="number" min={0} max={50} step={0.5} value={contribPct} onChange={(e) => setContribPct(Number(e.target.value) || 0)} className="w-full px-3.5 py-2.5 text-sm font-mono tabular-nums rounded-lg border border-slate-300" />
+          <NumericInput id="r-con" min={0} max={50} step={0.5} value={contribPct} onChange={(e) => setContribPct(Number(e.target.value) || 0)} className="w-full px-3.5 py-2.5 text-sm font-mono tabular-nums rounded-lg border border-slate-300" />
         </div>
         <div>
           <label htmlFor="r-mat" className="block text-xs font-medium text-slate-600 mb-1.5">Employer Match (%)</label>
-          <input id="r-mat" type="number" min={0} max={25} step={0.5} value={matchPct} onChange={(e) => setMatchPct(Number(e.target.value) || 0)} className="w-full px-3.5 py-2.5 text-sm font-mono tabular-nums rounded-lg border border-slate-300" />
+          <NumericInput id="r-mat" min={0} max={25} step={0.5} value={matchPct} onChange={(e) => setMatchPct(Number(e.target.value) || 0)} className="w-full px-3.5 py-2.5 text-sm font-mono tabular-nums rounded-lg border border-slate-300" />
         </div>
         <div>
           <label htmlFor="r-bal" className="block text-xs font-medium text-slate-600 mb-1.5">Current 401(k) Balance ($)</label>
-          <input id="r-bal" type="number" min={0} step={1000} value={currentBalance} onChange={(e) => setCurrentBalance(Number(e.target.value) || 0)} className="w-full px-3.5 py-2.5 text-sm font-mono tabular-nums rounded-lg border border-slate-300" />
+          <NumericInput id="r-bal" min={0} step={1000} value={currentBalance} onChange={(e) => setCurrentBalance(Number(e.target.value) || 0)} className="w-full px-3.5 py-2.5 text-sm font-mono tabular-nums rounded-lg border border-slate-300" />
         </div>
       </div>
 
@@ -147,15 +148,15 @@ export function CreditCardPayoffCalculator() {
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
         <div>
           <label htmlFor="cc-bal" className="block text-xs font-medium text-slate-600 mb-1.5">Card Balance ($)</label>
-          <input id="cc-bal" type="number" min={0} step={100} value={balance} onChange={(e) => setBalance(Number(e.target.value) || 0)} className="w-full px-3.5 py-2.5 text-sm font-mono tabular-nums rounded-lg border border-slate-300" />
+          <NumericInput id="cc-bal" min={0} step={100} value={balance} onChange={(e) => setBalance(Number(e.target.value) || 0)} className="w-full px-3.5 py-2.5 text-sm font-mono tabular-nums rounded-lg border border-slate-300" />
         </div>
         <div>
           <label htmlFor="cc-apr" className="block text-xs font-medium text-slate-600 mb-1.5">Interest Rate (APR %)</label>
-          <input id="cc-apr" type="number" min={0} max={50} step={0.25} value={apr} onChange={(e) => setApr(Number(e.target.value) || 0)} className="w-full px-3.5 py-2.5 text-sm font-mono tabular-nums rounded-lg border border-slate-300" />
+          <NumericInput id="cc-apr" min={0} max={50} step={0.25} value={apr} onChange={(e) => setApr(Number(e.target.value) || 0)} className="w-full px-3.5 py-2.5 text-sm font-mono tabular-nums rounded-lg border border-slate-300" />
         </div>
         <div>
           <label htmlFor="cc-pay" className="block text-xs font-medium text-slate-600 mb-1.5">Monthly Payment ($)</label>
-          <input id="cc-pay" type="number" min={1} step={25} value={monthlyPay} onChange={(e) => setMonthlyPay(Number(e.target.value) || 0)} className="w-full px-3.5 py-2.5 text-sm font-mono tabular-nums rounded-lg border border-slate-300" />
+          <NumericInput id="cc-pay" min={1} step={25} value={monthlyPay} onChange={(e) => setMonthlyPay(Number(e.target.value) || 0)} className="w-full px-3.5 py-2.5 text-sm font-mono tabular-nums rounded-lg border border-slate-300" />
         </div>
       </div>
 
@@ -218,11 +219,11 @@ export function StudentLoanCalculator() {
       <div className="grid grid-cols-1 sm:grid-cols-4 gap-4">
         <div>
           <label htmlFor="sl-p" className="block text-xs font-medium text-slate-600 mb-1.5">Loan Balance ($)</label>
-          <input id="sl-p" type="number" min={0} step={1000} value={principal} onChange={(e) => setPrincipal(Number(e.target.value) || 0)} className="w-full px-3.5 py-2.5 text-sm font-mono tabular-nums rounded-lg border border-slate-300" />
+          <NumericInput id="sl-p" min={0} step={1000} value={principal} onChange={(e) => setPrincipal(Number(e.target.value) || 0)} className="w-full px-3.5 py-2.5 text-sm font-mono tabular-nums rounded-lg border border-slate-300" />
         </div>
         <div>
           <label htmlFor="sl-r" className="block text-xs font-medium text-slate-600 mb-1.5">Interest Rate (%)</label>
-          <input id="sl-r" type="number" min={0} max={20} step={0.1} value={rate} onChange={(e) => setRate(Number(e.target.value) || 0)} className="w-full px-3.5 py-2.5 text-sm font-mono tabular-nums rounded-lg border border-slate-300" />
+          <NumericInput id="sl-r" min={0} max={20} step={0.1} value={rate} onChange={(e) => setRate(Number(e.target.value) || 0)} className="w-full px-3.5 py-2.5 text-sm font-mono tabular-nums rounded-lg border border-slate-300" />
         </div>
         <div>
           <label htmlFor="sl-y" className="block text-xs font-medium text-slate-600 mb-1.5">Term (Years)</label>
@@ -232,7 +233,7 @@ export function StudentLoanCalculator() {
         </div>
         <div>
           <label htmlFor="sl-e" className="block text-xs font-medium text-slate-600 mb-1.5">Extra Monthly ($)</label>
-          <input id="sl-e" type="number" min={0} step={25} value={extraMonthly} onChange={(e) => setExtraMonthly(Number(e.target.value) || 0)} className="w-full px-3.5 py-2.5 text-sm font-mono tabular-nums rounded-lg border border-slate-300" />
+          <NumericInput id="sl-e" min={0} step={25} value={extraMonthly} onChange={(e) => setExtraMonthly(Number(e.target.value) || 0)} className="w-full px-3.5 py-2.5 text-sm font-mono tabular-nums rounded-lg border border-slate-300" />
         </div>
       </div>
 
@@ -296,27 +297,27 @@ export function RentVsBuyCalculator() {
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
         <div>
           <label htmlFor="rb-rent" className="block text-xs font-medium text-slate-600 mb-1.5">Current Monthly Rent ($)</label>
-          <input id="rb-rent" type="number" min={0} step={50} value={monthlyRent} onChange={(e) => setMonthlyRent(Number(e.target.value) || 0)} className="w-full px-3.5 py-2.5 text-sm font-mono tabular-nums rounded-lg border border-slate-300" />
+          <NumericInput id="rb-rent" min={0} step={50} value={monthlyRent} onChange={(e) => setMonthlyRent(Number(e.target.value) || 0)} className="w-full px-3.5 py-2.5 text-sm font-mono tabular-nums rounded-lg border border-slate-300" />
         </div>
         <div>
           <label htmlFor="rb-ri" className="block text-xs font-medium text-slate-600 mb-1.5">Annual Rent Growth (%)</label>
-          <input id="rb-ri" type="number" min={0} max={15} step={0.5} value={rentIncrease} onChange={(e) => setRentIncrease(Number(e.target.value) || 0)} className="w-full px-3.5 py-2.5 text-sm font-mono tabular-nums rounded-lg border border-slate-300" />
+          <NumericInput id="rb-ri" min={0} max={15} step={0.5} value={rentIncrease} onChange={(e) => setRentIncrease(Number(e.target.value) || 0)} className="w-full px-3.5 py-2.5 text-sm font-mono tabular-nums rounded-lg border border-slate-300" />
         </div>
         <div>
           <label htmlFor="rb-yrs" className="block text-xs font-medium text-slate-600 mb-1.5">Stay Duration (Years)</label>
-          <input id="rb-yrs" type="number" min={1} max={30} value={years} onChange={(e) => setYears(Number(e.target.value) || 1)} className="w-full px-3.5 py-2.5 text-sm font-mono tabular-nums rounded-lg border border-slate-300" />
+          <NumericInput id="rb-yrs" min={1} max={30} value={years} onChange={(e) => setYears(Number(e.target.value) || 1)} className="w-full px-3.5 py-2.5 text-sm font-mono tabular-nums rounded-lg border border-slate-300" />
         </div>
         <div>
           <label htmlFor="rb-hp" className="block text-xs font-medium text-slate-600 mb-1.5">Home Purchase Price ($)</label>
-          <input id="rb-hp" type="number" min={0} step={10000} value={homePrice} onChange={(e) => setHomePrice(Number(e.target.value) || 0)} className="w-full px-3.5 py-2.5 text-sm font-mono tabular-nums rounded-lg border border-slate-300" />
+          <NumericInput id="rb-hp" min={0} step={10000} value={homePrice} onChange={(e) => setHomePrice(Number(e.target.value) || 0)} className="w-full px-3.5 py-2.5 text-sm font-mono tabular-nums rounded-lg border border-slate-300" />
         </div>
         <div>
           <label htmlFor="rb-dp" className="block text-xs font-medium text-slate-600 mb-1.5">Down Payment (%)</label>
-          <input id="rb-dp" type="number" min={0} max={80} value={downPct} onChange={(e) => setDownPct(Number(e.target.value) || 0)} className="w-full px-3.5 py-2.5 text-sm font-mono tabular-nums rounded-lg border border-slate-300" />
+          <NumericInput id="rb-dp" min={0} max={80} value={downPct} onChange={(e) => setDownPct(Number(e.target.value) || 0)} className="w-full px-3.5 py-2.5 text-sm font-mono tabular-nums rounded-lg border border-slate-300" />
         </div>
         <div>
           <label htmlFor="rb-mr" className="block text-xs font-medium text-slate-600 mb-1.5">Mortgage Rate (%)</label>
-          <input id="rb-mr" type="number" min={0} max={15} step={0.125} value={mortgageRate} onChange={(e) => setMortgageRate(Number(e.target.value) || 0)} className="w-full px-3.5 py-2.5 text-sm font-mono tabular-nums rounded-lg border border-slate-300" />
+          <NumericInput id="rb-mr" min={0} max={15} step={0.125} value={mortgageRate} onChange={(e) => setMortgageRate(Number(e.target.value) || 0)} className="w-full px-3.5 py-2.5 text-sm font-mono tabular-nums rounded-lg border border-slate-300" />
         </div>
       </div>
 
@@ -360,11 +361,11 @@ export function FreelanceTaxCalculator() {
       <div className="grid grid-cols-1 sm:grid-cols-4 gap-4">
         <div>
           <label htmlFor="ft-g" className="block text-xs font-medium text-slate-600 mb-1.5">1099 Gross Income ($)</label>
-          <input id="ft-g" type="number" min={0} step={2500} value={gross1099} onChange={(e) => setGross1099(Number(e.target.value) || 0)} className="w-full px-3.5 py-2.5 text-sm font-mono tabular-nums rounded-lg border border-slate-300" />
+          <NumericInput id="ft-g" min={0} step={2500} value={gross1099} onChange={(e) => setGross1099(Number(e.target.value) || 0)} className="w-full px-3.5 py-2.5 text-sm font-mono tabular-nums rounded-lg border border-slate-300" />
         </div>
         <div>
           <label htmlFor="ft-e" className="block text-xs font-medium text-slate-600 mb-1.5">Business Expenses ($)</label>
-          <input id="ft-e" type="number" min={0} step={500} value={expenses} onChange={(e) => setExpenses(Number(e.target.value) || 0)} className="w-full px-3.5 py-2.5 text-sm font-mono tabular-nums rounded-lg border border-slate-300" />
+          <NumericInput id="ft-e" min={0} step={500} value={expenses} onChange={(e) => setExpenses(Number(e.target.value) || 0)} className="w-full px-3.5 py-2.5 text-sm font-mono tabular-nums rounded-lg border border-slate-300" />
         </div>
         <div>
           <label htmlFor="ft-f" className="block text-xs font-medium text-slate-600 mb-1.5">Filing Status</label>
@@ -375,7 +376,7 @@ export function FreelanceTaxCalculator() {
         </div>
         <div>
           <label htmlFor="ft-s" className="block text-xs font-medium text-slate-600 mb-1.5">State Tax (%)</label>
-          <input id="ft-s" type="number" min={0} max={14} step={0.5} value={stateRate} onChange={(e) => setStateRate(Number(e.target.value) || 0)} className="w-full px-3.5 py-2.5 text-sm font-mono tabular-nums rounded-lg border border-slate-300" />
+          <NumericInput id="ft-s" min={0} max={14} step={0.5} value={stateRate} onChange={(e) => setStateRate(Number(e.target.value) || 0)} className="w-full px-3.5 py-2.5 text-sm font-mono tabular-nums rounded-lg border border-slate-300" />
         </div>
       </div>
 
@@ -416,11 +417,11 @@ export function DiscountMarginCalculator() {
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
               <label htmlFor="dm-op" className="block text-xs font-medium text-slate-600 mb-1.5">Original Price ($)</label>
-              <input id="dm-op" type="number" min={0} value={origPrice} onChange={(e) => setOrigPrice(Number(e.target.value) || 0)} className="w-full px-3.5 py-2.5 text-sm font-mono tabular-nums rounded-lg border border-slate-300" />
+              <NumericInput id="dm-op" min={0} value={origPrice} onChange={(e) => setOrigPrice(Number(e.target.value) || 0)} className="w-full px-3.5 py-2.5 text-sm font-mono tabular-nums rounded-lg border border-slate-300" />
             </div>
             <div>
               <label htmlFor="dm-dp" className="block text-xs font-medium text-slate-600 mb-1.5">Discount (%)</label>
-              <input id="dm-dp" type="number" min={0} max={100} value={discPct} onChange={(e) => setDiscPct(Number(e.target.value) || 0)} className="w-full px-3.5 py-2.5 text-sm font-mono tabular-nums rounded-lg border border-slate-300" />
+              <NumericInput id="dm-dp" min={0} max={100} value={discPct} onChange={(e) => setDiscPct(Number(e.target.value) || 0)} className="w-full px-3.5 py-2.5 text-sm font-mono tabular-nums rounded-lg border border-slate-300" />
             </div>
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -433,11 +434,11 @@ export function DiscountMarginCalculator() {
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
               <label htmlFor="dm-c" className="block text-xs font-medium text-slate-600 mb-1.5">Product Cost ($)</label>
-              <input id="dm-c" type="number" min={0} value={cost} onChange={(e) => setCost(Number(e.target.value) || 0)} className="w-full px-3.5 py-2.5 text-sm font-mono tabular-nums rounded-lg border border-slate-300" />
+              <NumericInput id="dm-c" min={0} value={cost} onChange={(e) => setCost(Number(e.target.value) || 0)} className="w-full px-3.5 py-2.5 text-sm font-mono tabular-nums rounded-lg border border-slate-300" />
             </div>
             <div>
               <label htmlFor="dm-sp" className="block text-xs font-medium text-slate-600 mb-1.5">Selling Price ($)</label>
-              <input id="dm-sp" type="number" min={0} value={sellPrice} onChange={(e) => setSellPrice(Number(e.target.value) || 0)} className="w-full px-3.5 py-2.5 text-sm font-mono tabular-nums rounded-lg border border-slate-300" />
+              <NumericInput id="dm-sp" min={0} value={sellPrice} onChange={(e) => setSellPrice(Number(e.target.value) || 0)} className="w-full px-3.5 py-2.5 text-sm font-mono tabular-nums rounded-lg border border-slate-300" />
             </div>
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
@@ -467,19 +468,19 @@ export function InflationRoiCalculator() {
       <div className="grid grid-cols-1 sm:grid-cols-4 gap-4">
         <div>
           <label htmlFor="ir-a" className="block text-xs font-medium text-slate-600 mb-1.5">Initial Amount ($)</label>
-          <input id="ir-a" type="number" min={1} value={amount} onChange={(e) => setAmount(Number(e.target.value) || 1)} className="w-full px-3.5 py-2.5 text-sm font-mono tabular-nums rounded-lg border border-slate-300" />
+          <NumericInput id="ir-a" min={1} value={amount} onChange={(e) => setAmount(Number(e.target.value) || 1)} className="w-full px-3.5 py-2.5 text-sm font-mono tabular-nums rounded-lg border border-slate-300" />
         </div>
         <div>
           <label htmlFor="ir-f" className="block text-xs font-medium text-slate-600 mb-1.5">Ending Value (for ROI $)</label>
-          <input id="ir-f" type="number" min={0} value={finalAmount} onChange={(e) => setFinalAmount(Number(e.target.value) || 0)} className="w-full px-3.5 py-2.5 text-sm font-mono tabular-nums rounded-lg border border-slate-300" />
+          <NumericInput id="ir-f" min={0} value={finalAmount} onChange={(e) => setFinalAmount(Number(e.target.value) || 0)} className="w-full px-3.5 py-2.5 text-sm font-mono tabular-nums rounded-lg border border-slate-300" />
         </div>
         <div>
           <label htmlFor="ir-inf" className="block text-xs font-medium text-slate-600 mb-1.5">Inflation Rate (%/yr)</label>
-          <input id="ir-inf" type="number" min={0} max={25} step={0.1} value={inflationRate} onChange={(e) => setInflationRate(Number(e.target.value) || 0)} className="w-full px-3.5 py-2.5 text-sm font-mono tabular-nums rounded-lg border border-slate-300" />
+          <NumericInput id="ir-inf" min={0} max={25} step={0.1} value={inflationRate} onChange={(e) => setInflationRate(Number(e.target.value) || 0)} className="w-full px-3.5 py-2.5 text-sm font-mono tabular-nums rounded-lg border border-slate-300" />
         </div>
         <div>
           <label htmlFor="ir-y" className="block text-xs font-medium text-slate-600 mb-1.5">Years</label>
-          <input id="ir-y" type="number" min={1} max={60} value={years} onChange={(e) => setYears(Number(e.target.value) || 1)} className="w-full px-3.5 py-2.5 text-sm font-mono tabular-nums rounded-lg border border-slate-300" />
+          <NumericInput id="ir-y" min={1} max={60} value={years} onChange={(e) => setYears(Number(e.target.value) || 1)} className="w-full px-3.5 py-2.5 text-sm font-mono tabular-nums rounded-lg border border-slate-300" />
         </div>
       </div>
 
@@ -515,19 +516,19 @@ export function CdSavingsCalculator() {
       <div className="grid grid-cols-1 sm:grid-cols-4 gap-4">
         <div>
           <label htmlFor="cd-d" className="block text-xs font-medium text-slate-600 mb-1.5">Initial Deposit ($)</label>
-          <input id="cd-d" type="number" min={0} step={500} value={deposit} onChange={(e) => setDeposit(Number(e.target.value) || 0)} className="w-full px-3.5 py-2.5 text-sm font-mono tabular-nums rounded-lg border border-slate-300" />
+          <NumericInput id="cd-d" min={0} step={500} value={deposit} onChange={(e) => setDeposit(Number(e.target.value) || 0)} className="w-full px-3.5 py-2.5 text-sm font-mono tabular-nums rounded-lg border border-slate-300" />
         </div>
         <div>
           <label htmlFor="cd-m" className="block text-xs font-medium text-slate-600 mb-1.5">Monthly Addition ($)</label>
-          <input id="cd-m" type="number" min={0} step={50} value={monthlyAdd} onChange={(e) => setMonthlyAdd(Number(e.target.value) || 0)} className="w-full px-3.5 py-2.5 text-sm font-mono tabular-nums rounded-lg border border-slate-300" />
+          <NumericInput id="cd-m" min={0} step={50} value={monthlyAdd} onChange={(e) => setMonthlyAdd(Number(e.target.value) || 0)} className="w-full px-3.5 py-2.5 text-sm font-mono tabular-nums rounded-lg border border-slate-300" />
         </div>
         <div>
           <label htmlFor="cd-a" className="block text-xs font-medium text-slate-600 mb-1.5">APY (%)</label>
-          <input id="cd-a" type="number" min={0} max={20} step={0.05} value={apy} onChange={(e) => setApy(Number(e.target.value) || 0)} className="w-full px-3.5 py-2.5 text-sm font-mono tabular-nums rounded-lg border border-slate-300" />
+          <NumericInput id="cd-a" min={0} max={20} step={0.05} value={apy} onChange={(e) => setApy(Number(e.target.value) || 0)} className="w-full px-3.5 py-2.5 text-sm font-mono tabular-nums rounded-lg border border-slate-300" />
         </div>
         <div>
           <label htmlFor="cd-t" className="block text-xs font-medium text-slate-600 mb-1.5">Term (Months)</label>
-          <input id="cd-t" type="number" min={1} max={360} value={months} onChange={(e) => setMonths(Number(e.target.value) || 1)} className="w-full px-3.5 py-2.5 text-sm font-mono tabular-nums rounded-lg border border-slate-300" />
+          <NumericInput id="cd-t" min={1} max={360} value={months} onChange={(e) => setMonths(Number(e.target.value) || 1)} className="w-full px-3.5 py-2.5 text-sm font-mono tabular-nums rounded-lg border border-slate-300" />
         </div>
       </div>
 
@@ -557,19 +558,19 @@ export function FuelCostCalculator() {
       <div className="grid grid-cols-1 sm:grid-cols-4 gap-4">
         <div>
           <label htmlFor="fc-mi" className="block text-xs font-medium text-slate-600 mb-1.5">One-Way Distance (Miles)</label>
-          <input id="fc-mi" type="number" min={0} value={miles} onChange={(e) => setMiles(Number(e.target.value) || 0)} className="w-full px-3.5 py-2.5 text-sm font-mono tabular-nums rounded-lg border border-slate-300" />
+          <NumericInput id="fc-mi" min={0} value={miles} onChange={(e) => setMiles(Number(e.target.value) || 0)} className="w-full px-3.5 py-2.5 text-sm font-mono tabular-nums rounded-lg border border-slate-300" />
         </div>
         <div>
           <label htmlFor="fc-mpg" className="block text-xs font-medium text-slate-600 mb-1.5">Vehicle Efficiency (MPG)</label>
-          <input id="fc-mpg" type="number" min={1} value={mpg} onChange={(e) => setMpg(Number(e.target.value) || 1)} className="w-full px-3.5 py-2.5 text-sm font-mono tabular-nums rounded-lg border border-slate-300" />
+          <NumericInput id="fc-mpg" min={1} value={mpg} onChange={(e) => setMpg(Number(e.target.value) || 1)} className="w-full px-3.5 py-2.5 text-sm font-mono tabular-nums rounded-lg border border-slate-300" />
         </div>
         <div>
           <label htmlFor="fc-gp" className="block text-xs font-medium text-slate-600 mb-1.5">Gas Price ($/gallon)</label>
-          <input id="fc-gp" type="number" min={0} step={0.05} value={gasPrice} onChange={(e) => setGasPrice(Number(e.target.value) || 0)} className="w-full px-3.5 py-2.5 text-sm font-mono tabular-nums rounded-lg border border-slate-300" />
+          <NumericInput id="fc-gp" min={0} step={0.05} value={gasPrice} onChange={(e) => setGasPrice(Number(e.target.value) || 0)} className="w-full px-3.5 py-2.5 text-sm font-mono tabular-nums rounded-lg border border-slate-300" />
         </div>
         <div>
           <label htmlFor="fc-rd" className="block text-xs font-medium text-slate-600 mb-1.5">Passengers Splitting</label>
-          <input id="fc-rd" type="number" min={1} max={15} value={riders} onChange={(e) => setRiders(Number(e.target.value) || 1)} className="w-full px-3.5 py-2.5 text-sm font-mono tabular-nums rounded-lg border border-slate-300" />
+          <NumericInput id="fc-rd" min={1} max={15} value={riders} onChange={(e) => setRiders(Number(e.target.value) || 1)} className="w-full px-3.5 py-2.5 text-sm font-mono tabular-nums rounded-lg border border-slate-300" />
         </div>
       </div>
 

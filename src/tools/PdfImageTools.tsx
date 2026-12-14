@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { PDFDocument, StandardFonts, degrees, rgb } from 'pdf-lib';
 import { ArrowDown, ArrowUp, Download, Plus, RotateCw, Trash2, Upload } from 'lucide-react';
 import { CopyButton, StatTile, formatUSD } from '../components/ToolControls';
+import { NumericInput } from '../components/NumericInput';
 
 function downloadBytes(bytes: Uint8Array, filename: string, mime = 'application/pdf') {
   const copy = new Uint8Array(bytes.length);
@@ -428,7 +429,7 @@ export function InvoiceGeneratorTool() {
         </div>
         <div>
           <label htmlFor="inv-tax" className="block text-xs font-medium text-slate-600 mb-1">Tax (%)</label>
-          <input id="inv-tax" type="number" min={0} step={0.25} value={taxRate} onChange={(e) => setTaxRate(Number(e.target.value) || 0)} className="w-full px-3 py-2 text-sm font-mono rounded-lg border border-slate-300" />
+          <NumericInput id="inv-tax" min={0} step={0.25} value={taxRate} onChange={(e) => setTaxRate(Number(e.target.value) || 0)} className="w-full px-3 py-2 text-sm font-mono rounded-lg border border-slate-300" />
         </div>
       </div>
 
@@ -436,8 +437,8 @@ export function InvoiceGeneratorTool() {
         {items.map((it, idx) => (
           <div key={idx} className="grid grid-cols-12 gap-2 items-center">
             <input type="text" value={it.desc} onChange={(e) => setItems((p) => p.map((x, i) => i === idx ? { ...x, desc: e.target.value } : x))} placeholder="Item description" className="col-span-6 px-3 py-2 text-sm rounded-lg border border-slate-300" />
-            <input type="number" min={1} value={it.qty} onChange={(e) => setItems((p) => p.map((x, i) => i === idx ? { ...x, qty: Number(e.target.value) || 0 } : x))} className="col-span-2 px-3 py-2 text-sm font-mono rounded-lg border border-slate-300" />
-            <input type="number" min={0} value={it.price} onChange={(e) => setItems((p) => p.map((x, i) => i === idx ? { ...x, price: Number(e.target.value) || 0 } : x))} className="col-span-3 px-3 py-2 text-sm font-mono rounded-lg border border-slate-300" />
+            <NumericInput min={1} value={it.qty} onChange={(e) => setItems((p) => p.map((x, i) => i === idx ? { ...x, qty: Number(e.target.value) || 0 } : x))} className="col-span-2 px-3 py-2 text-sm font-mono rounded-lg border border-slate-300" />
+            <NumericInput min={0} value={it.price} onChange={(e) => setItems((p) => p.map((x, i) => i === idx ? { ...x, price: Number(e.target.value) || 0 } : x))} className="col-span-3 px-3 py-2 text-sm font-mono rounded-lg border border-slate-300" />
             <button type="button" onClick={() => setItems((p) => p.filter((_, i) => i !== idx))} className="col-span-1 p-2 text-rose-600 flex justify-center" aria-label="Remove line"><Trash2 className="w-4 h-4" /></button>
           </div>
         ))}
@@ -588,11 +589,11 @@ export function ImageCropResizer() {
       <div className="grid grid-cols-2 gap-4">
         <div>
           <label htmlFor="icr-w" className="block text-xs font-medium text-slate-600 mb-1">Width (px)</label>
-          <input id="icr-w" type="number" min={16} max={6000} value={width} onChange={(e) => setWidth(Number(e.target.value) || 100)} className="w-full px-3 py-2 text-sm font-mono rounded-lg border border-slate-300" />
+          <NumericInput id="icr-w" min={16} max={6000} value={width} onChange={(e) => setWidth(Number(e.target.value) || 100)} className="w-full px-3 py-2 text-sm font-mono rounded-lg border border-slate-300" />
         </div>
         <div>
           <label htmlFor="icr-h" className="block text-xs font-medium text-slate-600 mb-1">Height (px)</label>
-          <input id="icr-h" type="number" min={16} max={6000} value={height} onChange={(e) => setHeight(Number(e.target.value) || 100)} className="w-full px-3 py-2 text-sm font-mono rounded-lg border border-slate-300" />
+          <NumericInput id="icr-h" min={16} max={6000} value={height} onChange={(e) => setHeight(Number(e.target.value) || 100)} className="w-full px-3 py-2 text-sm font-mono rounded-lg border border-slate-300" />
         </div>
       </div>
 

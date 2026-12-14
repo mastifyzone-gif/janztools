@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Download, Mic, MicOff, RefreshCw } from 'lucide-react';
 import { CopyButton, ResetButton, StatTile } from '../components/ToolControls';
+import { NumericInput } from '../components/NumericInput';
 
 /* -------------------------------------------------------------------------- */
 /* 1. Voice-to-Text Dictation Notepad (Web SpeechRecognition API)             */
@@ -406,7 +407,7 @@ export function FractionRomanConverterTool() {
       <div className="space-y-4">
         <h3 className="text-sm font-semibold text-slate-900">Decimal ↔ Fraction &amp; Tape Measure (1/16&quot;)</h3>
         <div className="max-w-xs">
-          <input type="number" step="any" value={decimalInput} onChange={(e) => setDecimalInput(e.target.value)} className="w-full px-3.5 py-2.5 text-sm font-mono rounded-lg border border-slate-300" />
+          <NumericInput step="any" value={decimalInput} onChange={(e) => setDecimalInput(e.target.value)} className="w-full px-3.5 py-2.5 text-sm font-mono rounded-lg border border-slate-300" />
         </div>
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
           <StatTile label="Simplified Fraction" value={decFrac} emphasis />
@@ -418,18 +419,18 @@ export function FractionRomanConverterTool() {
       <div className="pt-6 border-t border-slate-200 space-y-3">
         <h3 className="text-sm font-semibold text-slate-900">Fraction Calculator</h3>
         <div className="flex flex-wrap items-center gap-2">
-          <input type="number" value={numA} onChange={(e) => setNumA(Number(e.target.value) || 0)} className="w-16 px-2.5 py-2 text-sm font-mono text-center rounded border border-slate-300" />
+          <NumericInput value={numA} onChange={(e) => setNumA(Number(e.target.value) || 0)} className="w-16 px-2.5 py-2 text-sm font-mono text-center rounded border border-slate-300" />
           <span>/</span>
-          <input type="number" value={denA} onChange={(e) => setDenA(Number(e.target.value) || 1)} className="w-16 px-2.5 py-2 text-sm font-mono text-center rounded border border-slate-300" />
+          <NumericInput value={denA} onChange={(e) => setDenA(Number(e.target.value) || 1)} className="w-16 px-2.5 py-2 text-sm font-mono text-center rounded border border-slate-300" />
           <select value={op} onChange={(e) => setOp(e.target.value as '+' | '-' | '*' | '/')} className="px-3 py-2 text-sm font-mono rounded border border-slate-300 bg-white">
             <option value="+">+</option>
             <option value="-">−</option>
             <option value="*">×</option>
             <option value="/">÷</option>
           </select>
-          <input type="number" value={numB} onChange={(e) => setNumB(Number(e.target.value) || 0)} className="w-16 px-2.5 py-2 text-sm font-mono text-center rounded border border-slate-300" />
+          <NumericInput value={numB} onChange={(e) => setNumB(Number(e.target.value) || 0)} className="w-16 px-2.5 py-2 text-sm font-mono text-center rounded border border-slate-300" />
           <span>/</span>
-          <input type="number" value={denB} onChange={(e) => setDenB(Number(e.target.value) || 1)} className="w-16 px-2.5 py-2 text-sm font-mono text-center rounded border border-slate-300" />
+          <NumericInput value={denB} onChange={(e) => setDenB(Number(e.target.value) || 1)} className="w-16 px-2.5 py-2 text-sm font-mono text-center rounded border border-slate-300" />
           <span className="font-semibold text-slate-700">=</span>
           <span className="px-3.5 py-2 rounded-lg bg-blue-50 border border-blue-200 font-mono text-sm font-bold text-blue-800">{mathResult}</span>
         </div>
@@ -440,7 +441,7 @@ export function FractionRomanConverterTool() {
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div>
             <label htmlFor="rm-n" className="block text-xs text-slate-600 mb-1">Number → Roman</label>
-            <input id="rm-n" type="number" min={1} max={3999} value={romanNum} onChange={(e) => setRomanNum(e.target.value)} className="w-full px-3.5 py-2 text-sm font-mono rounded-lg border border-slate-300" />
+            <NumericInput id="rm-n" min={1} max={3999} value={romanNum} onChange={(e) => setRomanNum(e.target.value)} className="w-full px-3.5 py-2 text-sm font-mono rounded-lg border border-slate-300" />
             <div className="mt-2 text-sm font-mono font-bold text-slate-900">Result: {toRoman(Number(romanNum))}</div>
           </div>
           <div>
@@ -531,7 +532,7 @@ export function UsMockDataGeneratorTool() {
         <div className="flex flex-wrap items-center gap-3">
           <div>
             <label htmlFor="md-cnt" className="text-xs font-medium text-slate-600 mr-2">Rows</label>
-            <input id="md-cnt" type="number" min={1} max={100} value={count} onChange={(e) => setCount(Math.min(100, Math.max(1, Number(e.target.value) || 1)))} className="w-20 px-2.5 py-1.5 text-xs font-mono rounded border border-slate-300" />
+            <NumericInput id="md-cnt" min={1} max={100} value={count} onChange={(e) => setCount(Math.min(100, Math.max(1, Number(e.target.value) || 1)))} className="w-20 px-2.5 py-1.5 text-xs font-mono rounded border border-slate-300" />
           </div>
           <div className="inline-flex p-1 rounded-xl bg-slate-100 border border-slate-200">
             {(['json', 'csv', 'sql'] as const).map((f) => (

@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from 'react';
 import QRCode from 'qrcode';
 import { Download, Pause, Play, RotateCcw } from 'lucide-react';
 import { StatTile, formatUSD } from '../components/ToolControls';
+import { NumericInput } from '../components/NumericInput';
 
 export function PomodoroTimerTool() {
   const [minutes, setMinutes] = useState(25);
@@ -114,11 +115,11 @@ export function UnitPriceComparator() {
           <div className="grid grid-cols-2 gap-2">
             <div>
               <label className="block text-[11px] text-slate-500 mb-1">Price ($)</label>
-              <input type="number" min={0} step={0.1} value={priceA} onChange={(e) => setPriceA(Number(e.target.value) || 0)} className="w-full px-3 py-2 text-sm font-mono rounded-lg border border-slate-300" />
+              <NumericInput min={0} step={0.1} value={priceA} onChange={(e) => setPriceA(Number(e.target.value) || 0)} className="w-full px-3 py-2 text-sm font-mono rounded-lg border border-slate-300" />
             </div>
             <div>
               <label className="block text-[11px] text-slate-500 mb-1">Units (oz/g/count)</label>
-              <input type="number" min={0.1} value={sizeA} onChange={(e) => setSizeA(Number(e.target.value) || 1)} className="w-full px-3 py-2 text-sm font-mono rounded-lg border border-slate-300" />
+              <NumericInput min={0.1} value={sizeA} onChange={(e) => setSizeA(Number(e.target.value) || 1)} className="w-full px-3 py-2 text-sm font-mono rounded-lg border border-slate-300" />
             </div>
           </div>
         </div>
@@ -128,11 +129,11 @@ export function UnitPriceComparator() {
           <div className="grid grid-cols-2 gap-2">
             <div>
               <label className="block text-[11px] text-slate-500 mb-1">Price ($)</label>
-              <input type="number" min={0} step={0.1} value={priceB} onChange={(e) => setPriceB(Number(e.target.value) || 0)} className="w-full px-3 py-2 text-sm font-mono rounded-lg border border-slate-300" />
+              <NumericInput min={0} step={0.1} value={priceB} onChange={(e) => setPriceB(Number(e.target.value) || 0)} className="w-full px-3 py-2 text-sm font-mono rounded-lg border border-slate-300" />
             </div>
             <div>
               <label className="block text-[11px] text-slate-500 mb-1">Units (oz/g/count)</label>
-              <input type="number" min={0.1} value={sizeB} onChange={(e) => setSizeB(Number(e.target.value) || 1)} className="w-full px-3 py-2 text-sm font-mono rounded-lg border border-slate-300" />
+              <NumericInput min={0.1} value={sizeB} onChange={(e) => setSizeB(Number(e.target.value) || 1)} className="w-full px-3 py-2 text-sm font-mono rounded-lg border border-slate-300" />
             </div>
           </div>
         </div>
@@ -219,15 +220,15 @@ export function ElectricityCostCalculator() {
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
         <div>
           <label htmlFor="ec-w" className="block text-xs font-medium text-slate-600 mb-1.5">Appliance Power (Watts)</label>
-          <input id="ec-w" type="number" min={1} value={watts} onChange={(e) => setWatts(Number(e.target.value) || 0)} className="w-full px-3.5 py-2.5 text-sm font-mono rounded-lg border border-slate-300" />
+          <NumericInput id="ec-w" min={1} value={watts} onChange={(e) => setWatts(Number(e.target.value) || 0)} className="w-full px-3.5 py-2.5 text-sm font-mono rounded-lg border border-slate-300" />
         </div>
         <div>
           <label htmlFor="ec-h" className="block text-xs font-medium text-slate-600 mb-1.5">Usage Hours / Day</label>
-          <input id="ec-h" type="number" min={0} max={24} step={0.5} value={hoursPerDay} onChange={(e) => setHoursPerDay(Number(e.target.value) || 0)} className="w-full px-3.5 py-2.5 text-sm font-mono rounded-lg border border-slate-300" />
+          <NumericInput id="ec-h" min={0} max={24} step={0.5} value={hoursPerDay} onChange={(e) => setHoursPerDay(Number(e.target.value) || 0)} className="w-full px-3.5 py-2.5 text-sm font-mono rounded-lg border border-slate-300" />
         </div>
         <div>
           <label htmlFor="ec-c" className="block text-xs font-medium text-slate-600 mb-1.5">Utility Rate (¢ / kWh)</label>
-          <input id="ec-c" type="number" min={1} step={0.5} value={centsPerKwh} onChange={(e) => setCentsPerKwh(Number(e.target.value) || 0)} className="w-full px-3.5 py-2.5 text-sm font-mono rounded-lg border border-slate-300" />
+          <NumericInput id="ec-c" min={1} step={0.5} value={centsPerKwh} onChange={(e) => setCentsPerKwh(Number(e.target.value) || 0)} className="w-full px-3.5 py-2.5 text-sm font-mono rounded-lg border border-slate-300" />
         </div>
       </div>
 
